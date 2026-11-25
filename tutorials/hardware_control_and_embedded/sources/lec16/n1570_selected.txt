@@ -1,0 +1,1643 @@
+
+PAGE 56
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+6.2.4 Storage durations of objects
+1
+An object has a storage duration that determines its lifetime. There are four storage
+durations: static, thread, automatic, and allocated. Allocated storage is described in
+7.22.3.
+2
+The lifetime of an object is the portion of program execution during which storage is
+guaranteed to be reserved for it. An object exists, has a constant address,33) and retains
+its last-stored value throughout its lifetime.34) If an object is referred to outside of its
+lifetime, the behavior is undeﬁned. The value of a pointer becomes indeterminate when
+the object it points to (or just past) reaches the end of its lifetime.
+3
+An object whose identiﬁer is declared without the storage-class speciﬁer
+_Thread_local, and either with external or internal linkage or with the storage-class
+speciﬁer static, has static storage duration. Its lifetime is the entire execution of the
+program and its stored value is initialized only once, prior to program startup.
+4
+An object whose identiﬁer is declared with the storage-class speciﬁer _Thread_local
+has thread storage duration. Its lifetime is the entire execution of the thread for which it
+is created, and its stored value is initialized when the thread is started. There is a distinct
+object per thread, and use of the declared name in an expression refers to the object
+associated with the thread evaluating the expression. The result of attempting to
+indirectly access an object with thread storage duration from a thread other than the one
+with which the object is associated is implementation-deﬁned.
+5
+An object whose identiﬁer is declared with no linkage and without the storage-class
+speciﬁer static has automatic storage duration, as do some compound literals. The
+result of attempting to indirectly access an object with automatic storage duration from a
+thread other than the one with which the object is associated is implementation-deﬁned.
+6
+For such an object that does not have a variable length array type, its lifetime extends
+from entry into the block with which it is associated until execution of that block ends in
+any way. (Entering an enclosed block or calling a function suspends, but does not end,
+execution of the current block.) If the block is entered recursively, a new instance of the
+object is created each time. The initial value of the object is indeterminate. If an
+initialization is speciﬁed for the object, it is performed each time the declaration or
+compound literal is reached in the execution of the block; otherwise, the value becomes
+indeterminate each time the declaration is reached.
+33) The term ‘‘constant address’’ means that two pointers to the object constructed at possibly different
+times will compare equal. The address may be different during two different executions of the same
+program.
+34) In the case of a volatile object, the last store need not be explicit in the program.
+38 
+Language
+§6.2.4
+
+PAGE 57
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+7
+For such an object that does have a variable length array type, its lifetime extends from
+the declaration of the object until execution of the program leaves the scope of the
+declaration.35) If the scope is entered recursively, a new instance of the object is created
+each time. The initial value of the object is indeterminate.
+8
+A non-lvalue expression with structure or union type, where the structure or union
+contains a member with array type (including, recursively, members of all contained
+structures and unions) refers to an object with automatic storage duration and temporary
+lifetime.36) Its lifetime begins when the expression is evaluated and its initial value is the
+value of the expression. Its lifetime ends when the evaluation of the containing full
+expression or full declarator ends. Any attempt to modify an object with temporary
+lifetime results in undeﬁned behavior.
+Forward references: array declarators (6.7.6.2), compound literals (6.5.2.5), declarators
+(6.7.6), function calls (6.5.2.2), initialization (6.7.9), statements (6.8).
+6.2.5 Types
+1
+The meaning of a value stored in an object or returned by a function is determined by the
+type of the expression used to access it. (An identiﬁer declared to be an object is the
+simplest such expression; the type is speciﬁed in the declaration of the identiﬁer.) Types
+are partitioned into object types (types that describe objects) and function types (types
+that describe functions). At various points within a translation unit an object type may be
+incomplete (lacking sufﬁcient information to determine the size of objects of that type) or
+complete (having sufﬁcient information).37)
+2
+An object declared as type _Bool is large enough to store the values 0 and 1.
+3
+An object declared as type char is large enough to store any member of the basic
+execution character set. If a member of the basic execution character set is stored in a
+char object, its value is guaranteed to be nonnegative. If any other character is stored in
+a char object, the resulting value is implementation-deﬁned but shall be within the range
+of values that can be represented in that type.
+4
+There are ﬁve standard signed integer types, designated as signed char, short
+int, int, long int, and long long int. (These and other types may be
+designated in several additional ways, as described in 6.7.2.)
+There may also be
+implementation-deﬁned extended signed integer types.38) The standard and extended
+signed integer types are collectively called signed integer types.39)
+35) Leaving the innermost block containing the declaration, or jumping to a point in that block or an
+embedded block prior to the declaration, leaves the scope of the declaration.
+36) The address of such an object is taken implicitly when an array member is accessed.
+37) A type may be incomplete or complete throughout an entire translation unit, or it may change states at
+different points within a translation unit.
+§6.2.5 
+Language
+39
+
+PAGE 63
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+representation, even though the value of a member of the structure or union object may be
+a trap representation.
+7
+When a value is stored in a member of an object of union type, the bytes of the object
+representation that do not correspond to that member but do correspond to other members
+take unspeciﬁed values.
+8
+Where an operator is applied to a value that has more than one object representation,
+which object representation is used shall not affect the value of the result.52) Where a
+value is stored in an object using a type that has more than one object representation for
+that value, it is unspeciﬁed which representation is used, but a trap representation shall
+not be generated.
+9
+Loads 
+and 
+stores 
+of 
+objects 
+with 
+atomic 
+types 
+are 
+done 
+with
+memory_order_seq_cst semantics.
+Forward references: declarations (6.7), expressions (6.5), lvalues, arrays, and function
+designators (6.3.2.1), order and consistency (7.17.3).
+6.2.6.2 Integer types
+1
+For unsigned integer types other than unsigned char, the bits of the object
+representation shall be divided into two groups: value bits and padding bits (there need
+not be any of the latter). If there are N value bits, each bit shall represent a different
+power of 2 between 1 and 2N−1, so that objects of that type shall be capable of
+representing values from 0 to 2N −1 using a pure binary representation; this shall be
+known as the value representation. The values of any padding bits are unspeciﬁed.53)
+2
+For signed integer types, the bits of the object representation shall be divided into three
+groups: value bits, padding bits, and the sign bit. There need not be any padding bits;
+signed char shall not have any padding bits. There shall be exactly one sign bit.
+Each bit that is a value bit shall have the same value as the same bit in the object
+representation of the corresponding unsigned type (if there are M value bits in the signed
+type and N in the unsigned type, then M ≤N). If the sign bit is zero, it shall not affect
+51) Thus, for example, structure assignment need not copy any padding bits.
+52) It is possible for objects x and y with the same effective type T to have the same value when they are
+accessed as objects of type T, but to have different values in other contexts. In particular, if == is
+deﬁned for type T, then x == y does not imply that memcmp(&x, &y, sizeof (T)) == 0.
+Furthermore, x == y does not necessarily imply that x and y have the same value; other operations
+on values of type T may distinguish between them.
+53) Some combinations of padding bits might generate trap representations, for example, if one padding
+bit is a parity bit.
+Regardless, no arithmetic operation on valid values can generate a trap
+representation other than as part of an exceptional condition such as an overﬂow, and this cannot occur
+with unsigned types. All other combinations of padding bits are alternative object representations of
+the value speciﬁed by the value bits.
+§6.2.6.2 
+Language
+45
+
+PAGE 65
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+6.2.7 Compatible type and composite type
+1
+Tw o types have compatible type if their types are the same.
+Additional rules for
+determining whether two types are compatible are described in 6.7.2 for type speciﬁers,
+in 6.7.3 for type qualiﬁers, and in 6.7.6 for declarators.55) Moreover, two structure,
+union, or enumerated types declared in separate translation units are compatible if their
+tags and members satisfy the following requirements: If one is declared with a tag, the
+other shall be declared with the same tag. If both are completed anywhere within their
+respective translation units, then the following additional requirements apply: there shall
+be a one-to-one correspondence between their members such that each pair of
+corresponding members are declared with compatible types; if one member of the pair is
+declared with an alignment speciﬁer, the other is declared with an equivalent alignment
+speciﬁer; and if one member of the pair is declared with a name, the other is declared
+with the same name. For two structures, corresponding members shall be declared in the
+same order. For two structures or unions, corresponding bit-ﬁelds shall have the same
+widths. For two enumerations, corresponding members shall have the same values.
+2
+All declarations that refer to the same object or function shall have compatible type;
+otherwise, the behavior is undeﬁned.
+3
+A composite type can be constructed from two types that are compatible; it is a type that
+is compatible with both of the two types and satisﬁes the following conditions:
+— If both types are array types, the following rules are applied:
+• If one type is an array of known constant size, the composite type is an array of
+that size.
+• Otherwise, if one type is a variable length array whose size is speciﬁed by an
+expression that is not evaluated, the behavior is undeﬁned.
+• Otherwise, if one type is a variable length array whose size is speciﬁed, the
+composite type is a variable length array of that size.
+• Otherwise, if one type is a variable length array of unspeciﬁed size, the composite
+type is a variable length array of unspeciﬁed size.
+• Otherwise, both types are arrays of unknown size and the composite type is an
+array of unknown size.
+The element type of the composite type is the composite type of the two element
+types.
+— If only one type is a function type with a parameter type list (a function prototype),
+the composite type is a function prototype with the parameter type list.
+55) Tw o types need not be identical to be compatible.
+§6.2.7 
+Language
+47
+
+PAGE 66
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+— If both types are function types with parameter type lists, the type of each parameter
+in the composite parameter type list is the composite type of the corresponding
+parameters.
+These rules apply recursively to the types from which the two types are derived.
+4
+For an identiﬁer with internal or external linkage declared in a scope in which a prior
+declaration of that identiﬁer is visible,56) if the prior declaration speciﬁes internal or
+external linkage, the type of the identiﬁer at the later declaration becomes the composite
+type.
+Forward references: array declarators (6.7.6.2).
+5
+EXAMPLE 
+Given the following two ﬁle scope declarations:
+int f(int (*)(), double (*)[3]);
+int f(int (*)(char *), double (*)[]);
+The resulting composite type for the function is:
+int f(int (*)(char *), double (*)[3]);
+6.2.8 Alignment of objects
+1
+Complete object types have alignment requirements which place restrictions on the
+addresses at which objects of that type may be allocated.
+An alignment is an
+implementation-deﬁned integer value representing the number of bytes between
+successive addresses at which a given object can be allocated. An object type imposes an
+alignment requirement on every object of that type: stricter alignment can be requested
+using the _Alignas keyword.
+2
+A fundamental alignment is represented by an alignment less than or equal to the greatest
+alignment supported by the implementation in all contexts, which is equal to
+_Alignof (max_align_t).
+3
+An
+extended 
+alignment
+is 
+represented 
+by 
+an 
+alignment 
+greater 
+than
+_Alignof (max_align_t). It is implementation-deﬁned whether any extended
+alignments are supported and the contexts in which they are supported. A type having an
+extended alignment requirement is an over-aligned type.57)
+4
+Alignments are represented as values of the type size_t. Valid alignments include only
+those values returned by an _Alignof expression for fundamental types, plus an
+additional implementation-deﬁned set of values, which may be empty. Every valid
+alignment value shall be a nonnegative integral power of two.
+56) As speciﬁed in 6.2.1, the later declaration might hide the prior declaration.
+57) Every over-aligned type is, or contains, a structure or union type with a member to which an extended
+alignment has been applied.
+48 
+Language
+§6.2.8
+
+PAGE 88
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+14
+EXAMPLE 3
+Even if eight bits are used for objects that have type char, the construction '\x123'
+speciﬁes an integer character constant containing only one character, since a hexadecimal escape sequence
+is terminated only by a non-hexadecimal character. To specify an integer character constant containing the
+two characters whose values are '\x12' and '3', the construction '\0223' may be used, since an octal
+escape sequence is terminated after three octal digits. (The value of this two-character integer character
+constant is implementation-deﬁned.)
+15
+EXAMPLE 4
+Even if 12 or more bits are used for objects that have type wchar_t, the construction
+L'\1234' speciﬁes the implementation-deﬁned value that results from the combination of the values
+0123 and '4'.
+Forward references: common deﬁnitions <stddef.h> (7.19), the mbtowc function
+(7.22.7.2), Unicode utilities <uchar.h> (7.28).
+6.4.5 String literals
+Syntax
+1
+string-literal:
+encoding-preﬁxopt " s-char-sequenceopt "
+encoding-preﬁx:
+u8
+u
+U
+L
+s-char-sequence:
+s-char
+s-char-sequence s-char
+s-char:
+any member of the source character set except
+the double-quote ", backslash \, or new-line character
+escape-sequence
+Constraints
+2
+A sequence of adjacent string literal tokens shall not include both a wide string literal and
+a UTF−8 string literal.
+Description
+3
+A character string literal is a sequence of zero or more multibyte characters enclosed in
+double-quotes, as in "xyz". A UTF−8 string literal is the same, except preﬁxed by u8.
+A wide string literal is the same, except preﬁxed by the letter L, u, or U.
+4
+The same considerations apply to each element of the sequence in a string literal as if it
+were in an integer character constant (for a character or UTF−8 string literal) or a wide
+character constant (for a wide string literal), except that the single-quote ' is
+representable either by itself or by the escape sequence \', but the double-quote " shall
+70 
+Language
+§6.4.5
+
+PAGE 89
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+be represented by the escape sequence \".
+Semantics
+5
+In translation phase 6, the multibyte character sequences speciﬁed by any sequence of
+adjacent character and identically-preﬁxed string literal tokens are concatenated into a
+single multibyte character sequence. If any of the tokens has an encoding preﬁx, the
+resulting multibyte character sequence is treated as having the same preﬁx; otherwise, it
+is treated as a character string literal. Whether differently-preﬁxed wide string literal
+tokens can be concatenated and, if so, the treatment of the resulting multibyte character
+sequence are implementation-deﬁned.
+6
+In translation phase 7, a byte or code of value zero is appended to each multibyte
+character sequence that results from a string literal or literals.78) The multibyte character
+sequence is then used to initialize an array of static storage duration and length just
+sufﬁcient to contain the sequence. For character string literals, the array elements have
+type char, and are initialized with the individual bytes of the multibyte character
+sequence. For UTF−8 string literals, the array elements have type char, and are
+initialized with the characters of the multibyte character sequence, as encoded in UTF−8.
+For wide string literals preﬁxed by the letter L, the array elements have type wchar_t
+and are initialized with the sequence of wide characters corresponding to the multibyte
+character sequence, as deﬁned by the mbstowcs function with an implementation-
+deﬁned current locale. For wide string literals preﬁxed by the letter u or U, the array
+elements have type char16_t or char32_t, respectively, and are initialized with the
+sequence of wide characters corresponding to the multibyte character sequence, as
+deﬁned by successive calls to the mbrtoc16, or mbrtoc32 function as appropriate for
+its type, with an implementation-deﬁned current locale. The value of a string literal
+containing a multibyte character or escape sequence not represented in the execution
+character set is implementation-deﬁned.
+7
+It is unspeciﬁed whether these arrays are distinct provided their elements have the
+appropriate values. If the program attempts to modify such an array, the behavior is
+undeﬁned.
+8
+EXAMPLE 1
+This pair of adjacent character string literals
+"\x12" "3"
+produces a single character string literal containing the two characters whose values are '\x12' and '3',
+because escape sequences are converted into single members of the execution character set just prior to
+adjacent string literal concatenation.
+9
+EXAMPLE 2
+Each of the sequences of adjacent string literal tokens
+78) A string literal need not be a string (see 7.1.1), because a null character may be embedded in it by a
+\0 escape sequence.
+§6.4.5 
+Language
+71
+
+PAGE 94
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+6.5 Expressions
+1
+An expression is a sequence of operators and operands that speciﬁes computation of a
+value, or that designates an object or a function, or that generates side effects, or that
+performs a combination thereof. The value computations of the operands of an operator
+are sequenced before the value computation of the result of the operator.
+2
+If a side effect on a scalar object is unsequenced relative to either a different side effect
+on the same scalar object or a value computation using the value of the same scalar
+object, the behavior is undeﬁned. If there are multiple allowable orderings of the
+subexpressions of an expression, the behavior is undeﬁned if such an unsequenced side
+effect occurs in any of the orderings.84)
+3
+The grouping of operators and operands is indicated by the syntax.85) Except as speciﬁed
+later, side effects and value computations of subexpressions are unsequenced.86)
+4
+Some operators (the unary operator ~, and the binary operators <<, >>, &, ^, and |,
+collectively described as bitwise operators) are required to have operands that have
+integer type. These operators yield values that depend on the internal representations of
+integers, and have implementation-deﬁned and undeﬁned aspects for signed types.
+5
+If an exceptional condition occurs during the evaluation of an expression (that is, if the
+result is not mathematically deﬁned or not in the range of representable values for its
+type), the behavior is undeﬁned.
+84) This paragraph renders undeﬁned statement expressions such as
+i = ++i + 1;
+a[i++] = i;
+while allowing
+i = i + 1;
+a[i] = i;
+85) The syntax speciﬁes the precedence of operators in the evaluation of an expression, which is the same
+as the order of the major subclauses of this subclause, highest precedence ﬁrst. Thus, for example, the
+expressions allowed as the operands of the binary + operator (6.5.6) are those expressions deﬁned in
+6.5.1 through 6.5.6. The exceptions are cast expressions (6.5.4) as operands of unary operators
+(6.5.3), and an operand contained between any of the following pairs of operators: grouping
+parentheses () (6.5.1), subscripting brackets [] (6.5.2.1), function-call parentheses () (6.5.2.2), and
+the conditional operator ? : (6.5.15).
+Within each major subclause, the operators have the same precedence. Left- or right-associativity is
+indicated in each subclause by the syntax for the expressions discussed therein.
+86) In an expression that is evaluated more than once during the execution of a program, unsequenced and
+indeterminately sequenced evaluations of its subexpressions need not be performed consistently in
+different evaluations.
+76 
+Language
+§6.5
+
+PAGE 106
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+6.5.3 Unary operators
+Syntax
+1
+unary-expression:
+postﬁx-expression
+++ unary-expression
+-- unary-expression
+unary-operator cast-expression
+sizeof unary-expression
+sizeof ( type-name )
+_Alignof ( type-name )
+unary-operator: one of
+&
+*
++
+-
+~
+!
+6.5.3.1 Preﬁx increment and decrement operators
+Constraints
+1
+The operand of the preﬁx increment or decrement operator shall have atomic, qualiﬁed,
+or unqualiﬁed real or pointer type, and shall be a modiﬁable lvalue.
+Semantics
+2
+The value of the operand of the preﬁx ++ operator is incremented. The result is the new
+value of the operand after incrementation. The expression ++E is equivalent to (E+=1).
+See the discussions of additive operators and compound assignment for information on
+constraints, types, side effects, and conversions and the effects of operations on pointers.
+3
+The preﬁx -- operator is analogous to the preﬁx ++ operator, except that the value of the
+operand is decremented.
+Forward references: additive operators (6.5.6), compound assignment (6.5.16.2).
+6.5.3.2 Address and indirection operators
+Constraints
+1
+The operand of the unary & operator shall be either a function designator, the result of a
+[] or unary * operator, or an lvalue that designates an object that is not a bit-ﬁeld and is
+not declared with the register storage-class speciﬁer.
+2
+The operand of the unary * operator shall have pointer type.
+Semantics
+3
+The unary & operator yields the address of its operand. If the operand has type ‘‘type’’,
+the result has type ‘‘pointer to type’’. If the operand is the result of a unary * operator,
+neither that operator nor the & operator is evaluated and the result is as if both were
+omitted, except that the constraints on the operators still apply and the result is not an
+88 
+Language
+§6.5.3.2
+
+PAGE 107
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+lvalue. Similarly, if the operand is the result of a [] operator, neither the & operator nor
+the unary * that is implied by the [] is evaluated and the result is as if the & operator
+were removed and the [] operator were changed to a + operator. Otherwise, the result is
+a pointer to the object or function designated by its operand.
+4
+The unary * operator denotes indirection. If the operand points to a function, the result is
+a function designator; if it points to an object, the result is an lvalue designating the
+object. If the operand has type ‘‘pointer to type’’, the result has type ‘‘type’’. If an
+invalid value has been assigned to the pointer, the behavior of the unary * operator is
+undeﬁned.102)
+Forward references:
+storage-class speciﬁers (6.7.1), structure and union speciﬁers
+(6.7.2.1).
+6.5.3.3 Unary arithmetic operators
+Constraints
+1
+The operand of the unary + or - operator shall have arithmetic type; of the ~ operator,
+integer type; of the ! operator, scalar type.
+Semantics
+2
+The result of the unary + operator is the value of its (promoted) operand. The integer
+promotions are performed on the operand, and the result has the promoted type.
+3
+The result of the unary - operator is the negative of its (promoted) operand. The integer
+promotions are performed on the operand, and the result has the promoted type.
+4
+The result of the ~ operator is the bitwise complement of its (promoted) operand (that is,
+each bit in the result is set if and only if the corresponding bit in the converted operand is
+not set). The integer promotions are performed on the operand, and the result has the
+promoted type. If the promoted type is an unsigned type, the expression ~E is equivalent
+to the maximum value representable in that type minus E.
+5
+The result of the logical negation operator ! is 0 if the value of its operand compares
+unequal to 0, 1 if the value of its operand compares equal to 0. The result has type int.
+The expression !E is equivalent to (0==E).
+102) Thus, &*E is equivalent to E (even if E is a null pointer), and &(E1[E2]) to ((E1)+(E2)). It is
+always true that if E is a function designator or an lvalue that is a valid operand of the unary &
+operator, *&E is a function designator or an lvalue equal to E. If *P is an lvalue and T is the name of
+an object pointer type, *(T)P is an lvalue that has a type compatible with that to which T points.
+Among the invalid values for dereferencing a pointer by the unary * operator are a null pointer, an
+address inappropriately aligned for the type of object pointed to, and the address of an object after the
+end of its lifetime.
+§6.5.3.3 
+Language
+89
+
+PAGE 109
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+size_t fsize3(int n)
+{
+char b[n+3];
+// variable length array
+return sizeof b;
+// execution time sizeof
+}
+int main()
+{
+size_t size;
+size = fsize3(10); // fsize3 returns 13
+return 0;
+}
+Forward references:
+common deﬁnitions <stddef.h> (7.19), declarations (6.7),
+structure and union speciﬁers (6.7.2.1), type names (6.7.7), array declarators (6.7.6.2).
+6.5.4 Cast operators
+Syntax
+1
+cast-expression:
+unary-expression
+( type-name ) cast-expression
+Constraints
+2
+Unless the type name speciﬁes a void type, the type name shall specify atomic, qualiﬁed,
+or unqualiﬁed scalar type, and the operand shall have scalar type.
+3
+Conversions that involve pointers, other than where permitted by the constraints of
+6.5.16.1, shall be speciﬁed by means of an explicit cast.
+4
+A pointer type shall not be converted to any ﬂoating type. A ﬂoating type shall not be
+converted to any pointer type.
+Semantics
+5
+Preceding an expression by a parenthesized type name converts the value of the
+expression to the named type. This construction is called a cast.104) A cast that speciﬁes
+no conversion has no effect on the type or value of an expression.
+6
+If the value of the expression is represented with greater range or precision than required
+by the type named by the cast (6.3.1.8), then the cast speciﬁes a conversion even if the
+type of the expression is the same as the named type and removes any extra range and
+precision.
+Forward references:
+equality operators (6.5.9), function declarators (including
+prototypes) (6.7.6.3), simple assignment (6.5.16.1), type names (6.7.7).
+104) A cast does not yield an lvalue. Thus, a cast to a qualiﬁed type has the same effect as a cast to the
+unqualiﬁed version of the type.
+§6.5.4 
+Language
+91
+
+PAGE 110
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+6.5.5 Multiplicative operators
+Syntax
+1
+multiplicative-expression:
+cast-expression
+multiplicative-expression * cast-expression
+multiplicative-expression / cast-expression
+multiplicative-expression % cast-expression
+Constraints
+2
+Each of the operands shall have arithmetic type. The operands of the % operator shall
+have integer type.
+Semantics
+3
+The usual arithmetic conversions are performed on the operands.
+4
+The result of the binary * operator is the product of the operands.
+5
+The result of the / operator is the quotient from the division of the ﬁrst operand by the
+second; the result of the % operator is the remainder. In both operations, if the value of
+the second operand is zero, the behavior is undeﬁned.
+6
+When integers are divided, the result of the / operator is the algebraic quotient with any
+fractional part discarded.105)
+If the quotient a/b is representable, the expression
+(a/b)*b + a%b shall equal a; otherwise, the behavior of both a/b and a%b is
+undeﬁned.
+6.5.6 Additive operators
+Syntax
+1
+additive-expression:
+multiplicative-expression
+additive-expression + multiplicative-expression
+additive-expression - multiplicative-expression
+Constraints
+2
+For addition, either both operands shall have arithmetic type, or one operand shall be a
+pointer to a complete object type and the other shall have integer type. (Incrementing is
+equivalent to adding 1.)
+3
+For subtraction, one of the following shall hold:
+105) This is often called ‘‘truncation toward zero’’.
+92 
+Language
+§6.5.6
+
+PAGE 111
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+— both operands have arithmetic type;
+— both operands are pointers to qualiﬁed or unqualiﬁed versions of compatible complete
+object types; or
+— the left operand is a pointer to a complete object type and the right operand has
+integer type.
+(Decrementing is equivalent to subtracting 1.)
+Semantics
+4
+If both operands have arithmetic type, the usual arithmetic conversions are performed on
+them.
+5
+The result of the binary + operator is the sum of the operands.
+6
+The result of the binary - operator is the difference resulting from the subtraction of the
+second operand from the ﬁrst.
+7
+For the purposes of these operators, a pointer to an object that is not an element of an
+array behaves the same as a pointer to the ﬁrst element of an array of length one with the
+type of the object as its element type.
+8
+When an expression that has integer type is added to or subtracted from a pointer, the
+result has the type of the pointer operand. If the pointer operand points to an element of
+an array object, and the array is large enough, the result points to an element offset from
+the original element such that the difference of the subscripts of the resulting and original
+array elements equals the integer expression. In other words, if the expression P points to
+the i-th element of an array object, the expressions (P)+N (equivalently, N+(P)) and
+(P)-N (where N has the value n) point to, respectively, the i+n-th and i−n-th elements of
+the array object, provided they exist. Moreover, if the expression P points to the last
+element of an array object, the expression (P)+1 points one past the last element of the
+array object, and if the expression Q points one past the last element of an array object,
+the expression (Q)-1 points to the last element of the array object. If both the pointer
+operand and the result point to elements of the same array object, or one past the last
+element of the array object, the evaluation shall not produce an overﬂow; otherwise, the
+behavior is undeﬁned. If the result points one past the last element of the array object, it
+shall not be used as the operand of a unary * operator that is evaluated.
+9
+When two pointers are subtracted, both shall point to elements of the same array object,
+or one past the last element of the array object; the result is the difference of the
+subscripts of the two array elements. The size of the result is implementation-deﬁned,
+and its type (a signed integer type) is ptrdiff_t deﬁned in the <stddef.h> header.
+If the result is not representable in an object of that type, the behavior is undeﬁned. In
+other words, if the expressions P and Q point to, respectively, the i-th and j-th elements of
+an array object, the expression (P)-(Q) has the value i−j provided the value ﬁts in an
+§6.5.6 
+Language
+93
+
+PAGE 130
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+— long long, signed long long, long long int, or
+signed long long int
+— unsigned long long, or unsigned long long int
+— float
+— double
+— long double
+— _Bool
+— float _Complex
+— double _Complex
+— long double _Complex
+— atomic type speciﬁer
+— struct or union speciﬁer
+— enum speciﬁer
+— typedef name
+3
+The type speciﬁer _Complex shall not be used if the implementation does not support
+complex types (see 6.10.8.3).
+Semantics
+4
+Speciﬁers for structures, unions, enumerations, and atomic types are discussed in 6.7.2.1
+through 6.7.2.4.
+Declarations of typedef names are discussed in 6.7.8.
+The
+characteristics of the other types are discussed in 6.2.5.
+5
+Each of the comma-separated multisets designates the same type, except that for bit-
+ﬁelds, it is implementation-deﬁned whether the speciﬁer int designates the same type as
+signed int or the same type as unsigned int.
+Forward references: atomic type speciﬁers (6.7.2.4), enumeration speciﬁers (6.7.2.2),
+structure and union speciﬁers (6.7.2.1), tags (6.7.2.3), type deﬁnitions (6.7.8).
+6.7.2.1 Structure and union speciﬁers
+Syntax
+1
+struct-or-union-speciﬁer:
+struct-or-union identiﬁeropt { struct-declaration-list }
+struct-or-union identiﬁer
+112 
+Language
+§6.7.2.1
+
+PAGE 131
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+struct-or-union:
+struct
+union
+struct-declaration-list:
+struct-declaration
+struct-declaration-list struct-declaration
+struct-declaration:
+speciﬁer-qualiﬁer-list struct-declarator-listopt ;
+static_assert-declaration
+speciﬁer-qualiﬁer-list:
+type-speciﬁer speciﬁer-qualiﬁer-listopt
+type-qualiﬁer speciﬁer-qualiﬁer-listopt
+struct-declarator-list:
+struct-declarator
+struct-declarator-list , struct-declarator
+struct-declarator:
+declarator
+declaratoropt : constant-expression
+Constraints
+2
+A struct-declaration that does not declare an anonymous structure or anonymous union
+shall contain a struct-declarator-list.
+3
+A structure or union shall not contain a member with incomplete or function type (hence,
+a structure shall not contain an instance of itself, but may contain a pointer to an instance
+of itself), except that the last member of a structure with more than one named member
+may have incomplete array type; such a structure (and any union containing, possibly
+recursively, a member that is such a structure) shall not be a member of a structure or an
+element of an array.
+4
+The expression that speciﬁes the width of a bit-ﬁeld shall be an integer constant
+expression with a nonnegative value that does not exceed the width of an object of the
+type that would be speciﬁed were the colon and expression omitted.122) If the value is
+zero, the declaration shall have no declarator.
+5
+A bit-ﬁeld shall have a type that is a qualiﬁed or unqualiﬁed version of _Bool, signed
+int,
+unsigned int,
+or
+some other implementation-deﬁned type.
+It is
+implementation-deﬁned whether atomic types are permitted.
+122) While the number of bits in a _Bool object is at least CHAR_BIT, the width (number of sign and
+value bits) of a _Bool may be just 1 bit.
+§6.7.2.1 
+Language
+113
+
+PAGE 132
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+Semantics
+6
+As discussed in 6.2.5, a structure is a type consisting of a sequence of members, whose
+storage is allocated in an ordered sequence, and a union is a type consisting of a sequence
+of members whose storage overlap.
+7
+Structure and union speciﬁers have the same form. The keywords struct and union
+indicate that the type being speciﬁed is, respectively, a structure type or a union type.
+8
+The presence of a struct-declaration-list in a struct-or-union-speciﬁer declares a new type,
+within a translation unit. The struct-declaration-list is a sequence of declarations for the
+members of the structure or union. If the struct-declaration-list does not contain any
+named members, either directly or via an anonymous structure or anonymous union, the
+behavior is undeﬁned.
+The type is incomplete until immediately after the } that
+terminates the list, and complete thereafter.
+9
+A member of a structure or union may have any complete object type other than a
+variably modiﬁed type.123) In addition, a member may be declared to consist of a
+speciﬁed number of bits (including a sign bit, if any). Such a member is called a
+bit-ﬁeld;124) its width is preceded by a colon.
+10
+A bit-ﬁeld is interpreted as having a signed or unsigned integer type consisting of the
+speciﬁed number of bits.125) If the value 0 or 1 is stored into a nonzero-width bit-ﬁeld of
+type _Bool, the value of the bit-ﬁeld shall compare equal to the value stored; a _Bool
+bit-ﬁeld has the semantics of a _Bool.
+11
+An implementation may allocate any addressable storage unit large enough to hold a bit-
+ﬁeld. If enough space remains, a bit-ﬁeld that immediately follows another bit-ﬁeld in a
+structure shall be packed into adjacent bits of the same unit. If insufﬁcient space remains,
+whether a bit-ﬁeld that does not ﬁt is put into the next unit or overlaps adjacent units is
+implementation-deﬁned. The order of allocation of bit-ﬁelds within a unit (high-order to
+low-order or low-order to high-order) is implementation-deﬁned. The alignment of the
+addressable storage unit is unspeciﬁed.
+12
+A bit-ﬁeld declaration with no declarator, but only a colon and a width, indicates an
+unnamed bit-ﬁeld.126) As a special case, a bit-ﬁeld structure member with a width of 0
+123) A structure or union cannot contain a member with a variably modiﬁed type because member names
+are not ordinary identiﬁers as deﬁned in 6.2.3.
+124) The unary & (address-of) operator cannot be applied to a bit-ﬁeld object; thus, there are no pointers to
+or arrays of bit-ﬁeld objects.
+125) As speciﬁed in 6.7.2 above, if the actual type speciﬁer used is int or a typedef-name deﬁned as int,
+then it is implementation-deﬁned whether the bit-ﬁeld is signed or unsigned.
+126) An unnamed bit-ﬁeld structure member is useful for padding to conform to externally imposed
+layouts.
+114 
+Language
+§6.7.2.1
+
+PAGE 133
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+indicates that no further bit-ﬁeld is to be packed into the unit in which the previous bit-
+ﬁeld, if any, was placed.
+13
+An unnamed member whose type speciﬁer is a structure speciﬁer with no tag is called an
+anonymous structure; an unnamed member whose type speciﬁer is a union speciﬁer with
+no tag is called an anonymous union. The members of an anonymous structure or union
+are considered to be members of the containing structure or union.
+This applies
+recursively if the containing structure or union is also anonymous.
+14
+Each non-bit-ﬁeld member of a structure or union object is aligned in an implementation-
+deﬁned manner appropriate to its type.
+15
+Within a structure object, the non-bit-ﬁeld members and the units in which bit-ﬁelds
+reside have addresses that increase in the order in which they are declared. A pointer to a
+structure object, suitably converted, points to its initial member (or if that member is a
+bit-ﬁeld, then to the unit in which it resides), and vice versa. There may be unnamed
+padding within a structure object, but not at its beginning.
+16
+The size of a union is sufﬁcient to contain the largest of its members. The value of at
+most one of the members can be stored in a union object at any time. A pointer to a
+union object, suitably converted, points to each of its members (or if a member is a bit-
+ﬁeld, then to the unit in which it resides), and vice versa.
+17
+There may be unnamed padding at the end of a structure or union.
+18
+As a special case, the last element of a structure with more than one named member may
+have an incomplete array type; this is called a ﬂexible array member. In most situations,
+the ﬂexible array member is ignored. In particular, the size of the structure is as if the
+ﬂexible array member were omitted except that it may have more trailing padding than
+the omission would imply. Howev er, when a . (or ->) operator has a left operand that is
+(a pointer to) a structure with a ﬂexible array member and the right operand names that
+member, it behaves as if that member were replaced with the longest array (with the same
+element type) that would not make the structure larger than the object being accessed; the
+offset of the array shall remain that of the ﬂexible array member, even if this would differ
+from that of the replacement array. If this array would have no elements, it behaves as if
+it had one element but the behavior is undeﬁned if any attempt is made to access that
+element or to generate a pointer one past it.
+19
+EXAMPLE 1
+The following illustrates anonymous structures and unions:
+struct v {
+union {
+// anonymous union
+struct { int i, j; };
+// anonymous structure
+struct { long k, l; } w;
+};
+int m;
+} v1;
+§6.7.2.1 
+Language
+115
+
+PAGE 139
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+6.7.2.4 Atomic type speciﬁers
+Syntax
+1
+atomic-type-speciﬁer:
+_Atomic ( type-name )
+Constraints
+2
+Atomic type speciﬁers shall not be used if the implementation does not support atomic
+types (see 6.10.8.3).
+3
+The type name in an atomic type speciﬁer shall not refer to an array type, a function type,
+an atomic type, or a qualiﬁed type.
+Semantics
+4
+The properties associated with atomic types are meaningful only for expressions that are
+lvalues. If the _Atomic keyword is immediately followed by a left parenthesis, it is
+interpreted as a type speciﬁer (with a type name), not as a type qualiﬁer.
+6.7.3 Type qualiﬁers
+Syntax
+1
+type-qualiﬁer:
+const
+restrict
+volatile
+_Atomic
+Constraints
+2
+Types other than pointer types whose referenced type is an object type shall not be
+restrict-qualiﬁed.
+3
+The type modiﬁed by the _Atomic qualiﬁer shall not be an array type or a function
+type.
+Semantics
+4
+The properties associated with qualiﬁed types are meaningful only for expressions that
+are lvalues.132)
+5
+If the same qualiﬁer appears more than once in the same speciﬁer-qualiﬁer-list, either
+directly or via one or more typedefs, the behavior is the same as if it appeared only
+once. If other qualiﬁers appear along with the _Atomic qualiﬁer in a speciﬁer-qualiﬁer-
+132) The implementation may place a const object that is not volatile in a read-only region of
+storage. Moreover, the implementation need not allocate storage for such an object if its address is
+never used.
+§6.7.3 
+Language
+121
+
+PAGE 140
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+list, the resulting type is the so-qualiﬁed atomic type.
+6
+If an attempt is made to modify an object deﬁned with a const-qualiﬁed type through use
+of an lvalue with non-const-qualiﬁed type, the behavior is undeﬁned. If an attempt is
+made to refer to an object deﬁned with a volatile-qualiﬁed type through use of an lvalue
+with non-volatile-qualiﬁed type, the behavior is undeﬁned.133)
+7
+An object that has volatile-qualiﬁed type may be modiﬁed in ways unknown to the
+implementation or have other unknown side effects. Therefore any expression referring
+to such an object shall be evaluated strictly according to the rules of the abstract machine,
+as described in 5.1.2.3. Furthermore, at every sequence point the value last stored in the
+object shall agree with that prescribed by the abstract machine, except as modiﬁed by the
+unknown factors mentioned previously.134) What constitutes an access to an object that
+has volatile-qualiﬁed type is implementation-deﬁned.
+8
+An object that is accessed through a restrict-qualiﬁed pointer has a special association
+with that pointer. This association, deﬁned in 6.7.3.1 below, requires that all accesses to
+that object use, directly or indirectly, the value of that particular pointer.135) The intended
+use of the restrict qualiﬁer (like the register storage class) is to promote
+optimization, and deleting all instances of the qualiﬁer from all preprocessing translation
+units composing a conforming program does not change its meaning (i.e., observable
+behavior).
+9
+If the speciﬁcation of an array type includes any type qualiﬁers, the element type is so-
+qualiﬁed, not the array type. If the speciﬁcation of a function type includes any type
+qualiﬁers, the behavior is undeﬁned.136)
+10
+For two qualiﬁed types to be compatible, both shall have the identically qualiﬁed version
+of a compatible type; the order of type qualiﬁers within a list of speciﬁers or qualiﬁers
+does not affect the speciﬁed type.
+11
+EXAMPLE 1
+An object declared
+extern const volatile int real_time_clock;
+133) This applies to those objects that behave as if they were deﬁned with qualiﬁed types, even if they are
+never actually deﬁned as objects in the program (such as an object at a memory-mapped input/output
+address).
+134) A volatile declaration may be used to describe an object corresponding to a memory-mapped
+input/output port or an object accessed by an asynchronously interrupting function. Actions on
+objects so declared shall not be ‘‘optimized out’’ by an implementation or reordered except as
+permitted by the rules for evaluating expressions.
+135) For example, a statement that assigns a value returned by malloc to a single pointer establishes this
+association between the allocated object and the pointer.
+136) Both of these can occur through the use of typedefs.
+122 
+Language
+§6.7.3
+
+PAGE 141
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+may be modiﬁable by hardware, but cannot be assigned to, incremented, or decremented.
+12
+EXAMPLE 2
+The following declarations and expressions illustrate the behavior when type qualiﬁers
+modify an aggregate type:
+const struct s { int mem; } cs = { 1 };
+struct s ncs;
+// the object ncs is modiﬁable
+typedef int A[2][3];
+const A a = {{4, 5, 6}, {7, 8, 9}}; // array of array of const int
+int *pi;
+const int *pci;
+ncs = cs;
+// valid
+cs = ncs;
+// violates modiﬁable lvalue constraint for =
+pi = &ncs.mem; // valid
+pi = &cs.mem;
+// violates type constraints for =
+pci = &cs.mem; // valid
+pi = a[0];
+// invalid: a[0] has type ‘‘const int *’’
+13
+EXAMPLE 3
+The declaration
+_Atomic volatile int *p;
+speciﬁes that p has the type ‘‘pointer to volatile atomic int’’, a pointer to a volatile-qualiﬁed atomic type.
+6.7.3.1 Formal deﬁnition of restrict
+1
+Let D be a declaration of an ordinary identiﬁer that provides a means of designating an
+object P as a restrict-qualiﬁed pointer to type T.
+2
+If D appears inside a block and does not have storage class extern, let B denote the
+block. If D appears in the list of parameter declarations of a function deﬁnition, let B
+denote the associated block. Otherwise, let B denote the block of main (or the block of
+whatever function is called at program startup in a freestanding environment).
+3
+In what follows, a pointer expression E is said to be based on object P if (at some
+sequence point in the execution of B prior to the evaluation of E) modifying P to point to
+a copy of the array object into which it formerly pointed would change the value of E.137)
+Note that ‘‘based’’ is deﬁned only for expressions with pointer types.
+4
+During each execution of B, let L be any lvalue that has &L based on P. If L is used to
+access the value of the object X that it designates, and X is also modiﬁed (by any means),
+then the following requirements apply: T shall not be const-qualiﬁed. Every other lvalue
+used to access the value of X shall also have its address based on P. Every access that
+modiﬁes X shall be considered also to modify P, for the purposes of this subclause. If P
+is assigned the value of a pointer expression E that is based on another restricted pointer
+137) In other words, E depends on the value of P itself rather than on the value of an object referenced
+indirectly through P. For example, if identiﬁer p has type (int **restrict), then the pointer
+expressions p and p+1 are based on the restricted pointer object designated by p, but the pointer
+expressions *p and p[1] are not.
+§6.7.3.1 
+Language
+123
+
+PAGE 147
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+identiﬁer-list:
+identiﬁer
+identiﬁer-list , identiﬁer
+Semantics
+2
+Each declarator declares one identiﬁer, and asserts that when an operand of the same
+form as the declarator appears in an expression, it designates a function or object with the
+scope, storage duration, and type indicated by the declaration speciﬁers.
+3
+A full declarator is a declarator that is not part of another declarator. The end of a full
+declarator is a sequence point.
+If, in the nested sequence of declarators in a full
+declarator, there is a declarator specifying a variable length array type, the type speciﬁed
+by the full declarator is said to be variably modiﬁed. Furthermore, any type derived by
+declarator type derivation from a variably modiﬁed type is itself variably modiﬁed.
+4
+In the following subclauses, consider a declaration
+T D1
+where T contains the declaration speciﬁers that specify a type T (such as int) and D1 is
+a declarator that contains an identiﬁer ident. The type speciﬁed for the identiﬁer ident in
+the various forms of declarator is described inductively using this notation.
+5
+If, in the declaration ‘‘T D1’’, D1 has the form
+identiﬁer
+then the type speciﬁed for ident is T.
+6
+If, in the declaration ‘‘T D1’’, D1 has the form
+( D )
+then ident has the type speciﬁed by the declaration ‘‘T D’’. Thus, a declarator in
+parentheses is identical to the unparenthesized declarator, but the binding of complicated
+declarators may be altered by parentheses.
+Implementation limits
+7
+As discussed in 5.2.4.1, an implementation may limit the number of pointer, array, and
+function declarators that modify an arithmetic, structure, union, or void type, either
+directly or via one or more typedefs.
+Forward references: array declarators (6.7.6.2), type deﬁnitions (6.7.8).
+§6.7.6 
+Language
+129
+
+PAGE 148
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+6.7.6.1 Pointer declarators
+Semantics
+1
+If, in the declaration ‘‘T D1’’, D1 has the form
+* type-qualiﬁer-listopt D
+and the type speciﬁed for ident in the declaration ‘‘T D’’ is ‘‘derived-declarator-type-list
+T’’, then the type speciﬁed for ident is ‘‘derived-declarator-type-list type-qualiﬁer-list
+pointer to T’’. For each type qualiﬁer in the list, ident is a so-qualiﬁed pointer.
+2
+For two pointer types to be compatible, both shall be identically qualiﬁed and both shall
+be pointers to compatible types.
+3
+EXAMPLE 
+The following pair of declarations demonstrates the difference between a ‘‘variable pointer
+to a constant value’’ and a ‘‘constant pointer to a variable value’’.
+const int *ptr_to_constant;
+int *const constant_ptr;
+The contents of any object pointed to by ptr_to_constant shall not be modiﬁed through that pointer,
+but ptr_to_constant itself may be changed to point to another object. Similarly, the contents of the
+int pointed to by constant_ptr may be modiﬁed, but constant_ptr itself shall always point to the
+same location.
+4
+The declaration of the constant pointer constant_ptr may be clariﬁed by including a deﬁnition for the
+type ‘‘pointer to int’’.
+typedef int *int_ptr;
+const int_ptr constant_ptr;
+declares constant_ptr as an object that has type ‘‘const-qualiﬁed pointer to int’’.
+6.7.6.2 Array declarators
+Constraints
+1
+In addition to optional type qualiﬁers and the keyword static, the [ and ] may delimit
+an expression or *. If they delimit an expression (which speciﬁes the size of an array), the
+expression shall have an integer type. If the expression is a constant expression, it shall
+have a value greater than zero. The element type shall not be an incomplete or function
+type. The optional type qualiﬁers and the keyword static shall appear only in a
+declaration of a function parameter with an array type, and then only in the outermost
+array type derivation.
+2
+If an identiﬁer is declared as having a variably modiﬁed type, it shall be an ordinary
+identiﬁer (as deﬁned in 6.2.3), have no linkage, and have either block scope or function
+prototype scope. If an identiﬁer is declared to be an object with static or thread storage
+duration, it shall not have a variable length array type.
+130 
+Language
+§6.7.6.2
+
+PAGE 149
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+Semantics
+3
+If, in the declaration ‘‘T D1’’, D1 has one of the forms:
+D[ type-qualiﬁer-listopt assignment-expressionopt ]
+D[ static type-qualiﬁer-listopt assignment-expression ]
+D[ type-qualiﬁer-list static assignment-expression ]
+D[ type-qualiﬁer-listopt * ]
+and the type speciﬁed for ident in the declaration ‘‘T D’’ is ‘‘derived-declarator-type-list
+T’’, then the type speciﬁed for ident is ‘‘derived-declarator-type-list array of T’’.142)
+(See 6.7.6.3 for the meaning of the optional type qualiﬁers and the keyword static.)
+4
+If the size is not present, the array type is an incomplete type. If the size is * instead of
+being an expression, the array type is a variable length array type of unspeciﬁed size,
+which can only be used in declarations or type names with function prototype scope;143)
+such arrays are nonetheless complete types. If the size is an integer constant expression
+and the element type has a known constant size, the array type is not a variable length
+array type; otherwise, the array type is a variable length array type. (Variable length
+arrays are a conditional feature that implementations need not support; see 6.10.8.3.)
+5
+If the size is an expression that is not an integer constant expression: if it occurs in a
+declaration at function prototype scope, it is treated as if it were replaced by *; otherwise,
+each time it is evaluated it shall have a value greater than zero. The size of each instance
+of a variable length array type does not change during its lifetime. Where a size
+expression is part of the operand of a sizeof operator and changing the value of the
+size expression would not affect the result of the operator, it is unspeciﬁed whether or not
+the size expression is evaluated.
+6
+For two array types to be compatible, both shall have compatible element types, and if
+both size speciﬁers are present, and are integer constant expressions, then both size
+speciﬁers shall have the same constant value. If the two array types are used in a context
+which requires them to be compatible, it is undeﬁned behavior if the two size speciﬁers
+evaluate to unequal values.
+7
+EXAMPLE 1
+float fa[11], *afp[17];
+declares an array of float numbers and an array of pointers to float numbers.
+8
+EXAMPLE 2
+Note the distinction between the declarations
+142) When several ‘‘array of’’ speciﬁcations are adjacent, a multidimensional array is declared.
+143) Thus, * can be used only in function declarations that are not deﬁnitions (see 6.7.6.3).
+§6.7.6.2 
+Language
+131
+
+PAGE 150
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+extern int *x;
+extern int y[];
+The ﬁrst declares x to be a pointer to int; the second declares y to be an array of int of unspeciﬁed size
+(an incomplete type), the storage for which is deﬁned elsewhere.
+9
+EXAMPLE 3
+The following declarations demonstrate the compatibility rules for variably modiﬁed types.
+extern int n;
+extern int m;
+void fcompat(void)
+{
+int a[n][6][m];
+int (*p)[4][n+1];
+int c[n][n][6][m];
+int (*r)[n][n][n+1];
+p = a;
+// invalid: not compatible because 4 != 6
+r = c;
+// compatible, but deﬁned behavior only if
+// n == 6 and m == n+1
+}
+10
+EXAMPLE 4
+All declarations of variably modiﬁed (VM) types have to be at either block scope or
+function prototype scope. Array objects declared with the _Thread_local, static, or extern
+storage-class speciﬁer cannot have a variable length array (VLA) type. However, an object declared with
+the static storage-class speciﬁer can have a VM type (that is, a pointer to a VLA type). Finally, all
+identiﬁers declared with a VM type have to be ordinary identiﬁers and cannot, therefore, be members of
+structures or unions.
+extern int n;
+int A[n];
+// invalid: ﬁle scope VLA
+extern int (*p2)[n];
+// invalid: ﬁle scope VM
+int B[100];
+// valid: ﬁle scope but not VM
+void fvla(int m, int C[m][m]);
+// valid: VLA with prototype scope
+void fvla(int m, int C[m][m])
+// valid: adjusted to auto pointer to VLA
+{
+typedef int VLA[m][m];
+// valid: block scope typedef VLA
+struct tag {
+int (*y)[n];
+// invalid: y not ordinary identiﬁer
+int z[n];
+// invalid: z not ordinary identiﬁer
+};
+int D[m];
+// valid: auto VLA
+static int E[m];
+// invalid: static block scope VLA
+extern int F[m];
+// invalid: F has linkage and is VLA
+int (*s)[m];
+// valid: auto pointer to VLA
+extern int (*r)[m];
+// invalid: r has linkage and points to VLA
+static int (*q)[m] = &B;
+// valid: q is a static block pointer to VLA
+}
+Forward references:
+function declarators (6.7.6.3), function deﬁnitions (6.9.1),
+initialization (6.7.9).
+132 
+Language
+§6.7.6.2
+
+PAGE 151
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+6.7.6.3 Function declarators (including prototypes)
+Constraints
+1
+A function declarator shall not specify a return type that is a function type or an array
+type.
+2
+The only storage-class speciﬁer that shall occur in a parameter declaration is register.
+3
+An identiﬁer list in a function declarator that is not part of a deﬁnition of that function
+shall be empty.
+4
+After adjustment, the parameters in a parameter type list in a function declarator that is
+part of a deﬁnition of that function shall not have incomplete type.
+Semantics
+5
+If, in the declaration ‘‘T D1’’, D1 has the form
+D( parameter-type-list )
+or
+D( identiﬁer-listopt )
+and the type speciﬁed for ident in the declaration ‘‘T D’’ is ‘‘derived-declarator-type-list
+T’’, then the type speciﬁed for ident is ‘‘derived-declarator-type-list function returning
+T’’.
+6
+A parameter type list speciﬁes the types of, and may declare identiﬁers for, the
+parameters of the function.
+7
+A declaration of a parameter as ‘‘array of type’’ shall be adjusted to ‘‘qualiﬁed pointer to
+type’’, where the type qualiﬁers (if any) are those speciﬁed within the [ and ] of the
+array type derivation. If the keyword static also appears within the [ and ] of the
+array type derivation, then for each call to the function, the value of the corresponding
+actual argument shall provide access to the ﬁrst element of an array with at least as many
+elements as speciﬁed by the size expression.
+8
+A declaration of a parameter as ‘‘function returning type’’ shall be adjusted to ‘‘pointer to
+function returning type’’, as in 6.3.2.1.
+9
+If the list terminates with an ellipsis (, ...), no information about the number or types
+of the parameters after the comma is supplied.144)
+10
+The special case of an unnamed parameter of type void as the only item in the list
+speciﬁes that the function has no parameters.
+144) The macros deﬁned in the <stdarg.h> header (7.16) may be used to access arguments that
+correspond to the ellipsis.
+§6.7.6.3 
+Language
+133
+
+PAGE 157
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+6.7.9 Initialization
+Syntax
+1
+initializer:
+assignment-expression
+{ initializer-list }
+{ initializer-list , }
+initializer-list:
+designationopt initializer
+initializer-list , designationopt initializer
+designation:
+designator-list =
+designator-list:
+designator
+designator-list designator
+designator:
+[ constant-expression ]
+. identiﬁer
+Constraints
+2
+No initializer shall attempt to provide a value for an object not contained within the entity
+being initialized.
+3
+The type of the entity to be initialized shall be an array of unknown size or a complete
+object type that is not a variable length array type.
+4
+All the expressions in an initializer for an object that has static or thread storage duration
+shall be constant expressions or string literals.
+5
+If the declaration of an identiﬁer has block scope, and the identiﬁer has external or
+internal linkage, the declaration shall have no initializer for the identiﬁer.
+6
+If a designator has the form
+[ constant-expression ]
+then the current object (deﬁned below) shall have array type and the expression shall be
+an integer constant expression. If the array is of unknown size, any nonnegative value is
+valid.
+7
+If a designator has the form
+. identiﬁer
+then the current object (deﬁned below) shall have structure or union type and the
+identiﬁer shall be the name of a member of that type.
+§6.7.9 
+Language
+139
+
+PAGE 158
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+Semantics
+8
+An initializer speciﬁes the initial value stored in an object.
+9
+Except where explicitly stated otherwise, for the purposes of this subclause unnamed
+members of objects of structure and union type do not participate in initialization.
+Unnamed members of structure objects have indeterminate value even after initialization.
+10
+If an object that has automatic storage duration is not initialized explicitly, its value is
+indeterminate. If an object that has static or thread storage duration is not initialized
+explicitly, then:
+— if it has pointer type, it is initialized to a null pointer;
+— if it has arithmetic type, it is initialized to (positive or unsigned) zero;
+— if it is an aggregate, every member is initialized (recursively) according to these rules,
+and any padding is initialized to zero bits;
+— if it is a union, the ﬁrst named member is initialized (recursively) according to these
+rules, and any padding is initialized to zero bits;
+11
+The initializer for a scalar shall be a single expression, optionally enclosed in braces. The
+initial value of the object is that of the expression (after conversion); the same type
+constraints and conversions as for simple assignment apply, taking the type of the scalar
+to be the unqualiﬁed version of its declared type.
+12
+The rest of this subclause deals with initializers for objects that have aggregate or union
+type.
+13
+The initializer for a structure or union object that has automatic storage duration shall be
+either an initializer list as described below, or a single expression that has compatible
+structure or union type. In the latter case, the initial value of the object, including
+unnamed members, is that of the expression.
+14
+An array of character type may be initialized by a character string literal or UTF−8 string
+literal, optionally enclosed in braces. Successive bytes of the string literal (including the
+terminating null character if there is room or if the array is of unknown size) initialize the
+elements of the array.
+15
+An array with element type compatible with a qualiﬁed or unqualiﬁed version of
+wchar_t, char16_t, or char32_t may be initialized by a wide string literal with
+the corresponding encoding preﬁx (L, u, or U, respectively), optionally enclosed in
+braces. Successive wide characters of the wide string literal (including the terminating
+null wide character if there is room or if the array is of unknown size) initialize the
+elements of the array.
+16
+Otherwise, the initializer for an object that has aggregate or union type shall be a brace-
+enclosed list of initializers for the elements or named members.
+140 
+Language
+§6.7.9
+
+PAGE 343
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+7.21.6.4 The scanf function
+Synopsis
+1
+#include <stdio.h>
+int scanf(const char * restrict format, ...);
+Description
+2
+The scanf function is equivalent to fscanf with the argument stdin interposed
+before the arguments to scanf.
+Returns
+3
+The scanf function returns the value of the macro EOF if an input failure occurs before
+the ﬁrst conversion (if any) has completed. Otherwise, the scanf function returns the
+number of input items assigned, which can be fewer than provided for, or even zero, in
+the event of an early matching failure.
+7.21.6.5 The snprintf function
+Synopsis
+1
+#include <stdio.h>
+int snprintf(char * restrict s, size_t n,
+const char * restrict format, ...);
+Description
+2
+The snprintf function is equivalent to fprintf, except that the output is written into
+an array (speciﬁed by argument s) rather than to a stream. If n is zero, nothing is written,
+and s may be a null pointer.
+Otherwise, output characters beyond the n-1st are
+discarded rather than being written to the array, and a null character is written at the end
+of the characters actually written into the array. If copying takes place between objects
+that overlap, the behavior is undeﬁned.
+Returns
+3
+The snprintf function returns the number of characters that would have been written
+had n been sufﬁciently large, not counting the terminating null character, or a neg ative
+value if an encoding error occurred.
+Thus, the null-terminated output has been
+completely written if and only if the returned value is nonnegative and less than n.
+7.21.6.6 The sprintf function
+Synopsis
+1
+#include <stdio.h>
+int sprintf(char * restrict s,
+const char * restrict format, ...);
+§7.21.6.6 
+Library
+325
+
+PAGE 380
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+7.24 String handling <string.h>
+7.24.1 String function conventions
+1
+The header <string.h> declares one type and several functions, and deﬁnes one
+macro useful for manipulating arrays of character type and other objects treated as arrays
+of character type.307) The type is size_t and the macro is NULL (both described in
+7.19). Various methods are used for determining the lengths of the arrays, but in all cases
+a char * or void * argument points to the initial (lowest addressed) character of the
+array. If an array is accessed beyond the end of an object, the behavior is undeﬁned.
+2
+Where an argument declared as size_t n speciﬁes the length of the array for a
+function, n can have the value zero on a call to that function. Unless explicitly stated
+otherwise in the description of a particular function in this subclause, pointer arguments
+on such a call shall still have valid values, as described in 7.1.4. On such a call, a
+function that locates a character ﬁnds no occurrence, a function that compares two
+character sequences returns zero, and a function that copies characters copies zero
+characters.
+3
+For all functions in this subclause, each character shall be interpreted as if it had the type
+unsigned char (and therefore every possible object representation is valid and has a
+different value).
+7.24.2 Copying functions
+7.24.2.1 The memcpy function
+Synopsis
+1
+#include <string.h>
+void *memcpy(void * restrict s1,
+const void * restrict s2,
+size_t n);
+Description
+2
+The memcpy function copies n characters from the object pointed to by s2 into the
+object pointed to by s1. If copying takes place between objects that overlap, the behavior
+is undeﬁned.
+Returns
+3
+The memcpy function returns the value of s1.
+307) See ‘‘future library directions’’ (7.31.13).
+362 
+Library
+§7.24.2.1
+
+PAGE 381
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+7.24.2.2 The memmove function
+Synopsis
+1
+#include <string.h>
+void *memmove(void *s1, const void *s2, size_t n);
+Description
+2
+The memmove function copies n characters from the object pointed to by s2 into the
+object pointed to by s1. Copying takes place as if the n characters from the object
+pointed to by s2 are ﬁrst copied into a temporary array of n characters that does not
+overlap the objects pointed to by s1 and s2, and then the n characters from the
+temporary array are copied into the object pointed to by s1.
+Returns
+3
+The memmove function returns the value of s1.
+7.24.2.3 The strcpy function
+Synopsis
+1
+#include <string.h>
+char *strcpy(char * restrict s1,
+const char * restrict s2);
+Description
+2
+The strcpy function copies the string pointed to by s2 (including the terminating null
+character) into the array pointed to by s1. If copying takes place between objects that
+overlap, the behavior is undeﬁned.
+Returns
+3
+The strcpy function returns the value of s1.
+7.24.2.4 The strncpy function
+Synopsis
+1
+#include <string.h>
+char *strncpy(char * restrict s1,
+const char * restrict s2,
+size_t n);
+Description
+2
+The strncpy function copies not more than n characters (characters that follow a null
+character are not copied) from the array pointed to by s2 to the array pointed to by
+§7.24.2.4 
+Library
+363
+
+PAGE 383
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+takes place between objects that overlap, the behavior is undeﬁned.
+Returns
+3
+The strncat function returns the value of s1.
+Forward references: the strlen function (7.24.6.3).
+7.24.4 Comparison functions
+1
+The sign of a nonzero value returned by the comparison functions memcmp, strcmp,
+and strncmp is determined by the sign of the difference between the values of the ﬁrst
+pair of characters (both interpreted as unsigned char) that differ in the objects being
+compared.
+7.24.4.1 The memcmp function
+Synopsis
+1
+#include <string.h>
+int memcmp(const void *s1, const void *s2, size_t n);
+Description
+2
+The memcmp function compares the ﬁrst n characters of the object pointed to by s1 to
+the ﬁrst n characters of the object pointed to by s2.310)
+Returns
+3
+The memcmp function returns an integer greater than, equal to, or less than zero,
+accordingly as the object pointed to by s1 is greater than, equal to, or less than the object
+pointed to by s2.
+7.24.4.2 The strcmp function
+Synopsis
+1
+#include <string.h>
+int strcmp(const char *s1, const char *s2);
+Description
+2
+The strcmp function compares the string pointed to by s1 to the string pointed to by
+s2.
+Returns
+3
+The strcmp function returns an integer greater than, equal to, or less than zero,
+accordingly as the string pointed to by s1 is greater than, equal to, or less than the string
+310) The contents of ‘‘holes’’ used as padding for purposes of alignment within structure objects are
+indeterminate. Strings shorter than their allocated space and unions may also cause problems in
+comparison.
+§7.24.4.2 
+Library
+365
+
+PAGE 390
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+7.24.6.3 The strlen function
+Synopsis
+1
+#include <string.h>
+size_t strlen(const char *s);
+Description
+2
+The strlen function computes the length of the string pointed to by s.
+Returns
+3
+The strlen function returns the number of characters that precede the terminating null
+character.
+372 
+Library
+§7.24.6.3

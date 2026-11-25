@@ -1,0 +1,134 @@
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+COMPILE -O0: exit=0
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/test_data.c: In function 'strings':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/test_data.c:137:54: warning: 'snprintf' output truncated before the last format character [-Wformat-truncation=]
+  137 |     int needed = snprintf(line, sizeof line, "CH%u=%d", 2u, 3000);
+      |                                                      ^
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/test_data.c:137:18: note: 'snprintf' output 9 bytes into a destination of size 8
+  137 |     int needed = snprintf(line, sizeof line, "CH%u=%d", 2u, 3000);
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+RUN -O0: exit=0
+raw=8000 same_target=1
+redirected=9
+fixed_target=12000 read_only_target=9 both=12000
+array_bytes=8 pointer_bytes=8 capacity=4
+next=8000 distance=4 whole_bytes=8
+row_bytes=8 row1_col2=7
+alias sees=7
+static_reuse first=8000 second=8000
+overlap=1,1,2,3,4
+string_bytes=4 length=3 pointer_bytes=8
+name=XDC label=ADC
+formatted=CH2=300 needed=8 truncated=1
+read_fail_keeps=123
+capture used=3 channels=0,2,3
+layout Sample=8 align=4 offsets=0,2,4 Reordered=12
+original=-100 copy=5 pointer_member=-100
+host_word_bytes=34 12
+packet=01 02 FF 9C 01 02 03 04
+codec: short buffers, invalid headers,112 field corners passed
+CHECKS=1305 RESULT=OK
+
+COMPILE -O2: exit=0
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/test_data.c: In function 'main':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/test_data.c:137:54: warning: '__builtin___snprintf_chk' output truncated before the last format character [-Wformat-truncation=]
+  137 |     int needed = snprintf(line, sizeof line, "CH%u=%d", 2u, 3000);
+      |                                                      ^
+In file included from /usr/include/stdio.h:974,
+                 from /mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/test_data.c:2:
+In function 'snprintf',
+    inlined from 'strings' at /mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/test_data.c:137:18,
+    inlined from 'main' at /mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/test_data.c:266:24:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:10: note: '__builtin___snprintf_chk' output 9 bytes into a destination of size 8
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+
+RUN -O2: exit=0
+raw=8000 same_target=1
+redirected=9
+fixed_target=12000 read_only_target=9 both=12000
+array_bytes=8 pointer_bytes=8 capacity=4
+next=8000 distance=4 whole_bytes=8
+row_bytes=8 row1_col2=7
+alias sees=7
+static_reuse first=8000 second=8000
+overlap=1,1,2,3,4
+string_bytes=4 length=3 pointer_bytes=8
+name=XDC label=ADC
+formatted=CH2=300 needed=8 truncated=1
+read_fail_keeps=123
+capture used=3 channels=0,2,3
+layout Sample=8 align=4 offsets=0,2,4 Reordered=12
+original=-100 copy=5 pointer_member=-100
+host_word_bytes=34 12
+packet=01 02 FF 9C 01 02 03 04
+codec: short buffers, invalid headers,112 field corners passed
+CHECKS=1305 RESULT=OK
+
+REJECT 1: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c:8:29: error: assignment of read-only location '*p'
+    8 | void bad(const int *p) { *p = 1; }
+      |                             ^
+
+REJECT 2: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c:10:50: error: assignment of read-only variable 'p'
+   10 | void bad(void) { int a=0, b=1; int *const p=&a; p=&b; (void)p; }
+      |                                                  ^
+
+REJECT 3: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c:12:43: error: assignment to expression with array type
+   12 | void bad(void) { int a[4]={0}, b[4]={0}; a=b; }
+      |                                           ^
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c:12:22: error: variable 'a' set but not used [-Werror=unused-but-set-variable]
+   12 | void bad(void) { int a[4]={0}, b[4]={0}; a=b; }
+      |                      ^
+cc1: all warnings being treated as errors
+
+REJECT 4: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c:14:34: error: function returns address of local variable [-Werror=return-local-addr]
+   14 | int *bad(void) { int a=4; return &a; }
+      |                                  ^~
+cc1: all warnings being treated as errors
+
+REJECT 5: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c:17:42: error: passing argument 1 of 'rows' from incompatible pointer type [-Wincompatible-pointer-types]
+   17 | void bad(void) { int a[2][4]={{0}}; rows(a); }
+      |                                          ^
+      |                                          |
+      |                                          int (*)[4]
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c:16:17: note: expected 'int **' but argument is of type 'int (*)[4]'
+   16 | void rows(int **p);
+      |           ~~~~~~^
+
+REJECT 6: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c:19:38: error: 'sizeof' on array function parameter 'a' will return size of 'int *' [-Werror=sizeof-array-argument]
+   19 | size_t bad(int a[4]) { return sizeof a; }
+      |                                      ^
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec16-01_c_data/negative.c:19:16: note: declared here
+   19 | size_t bad(int a[4]) { return sizeof a; }
+      |            ~~~~^~~~
+cc1: all warnings being treated as errors
+
+DEMO exit=0
+capture status=-3 count=3
+CH0 raw=4000 V=0.750
+CH2 raw=16000 V=3.000
+CH3 raw=24000 V=4.500
+01 02 FF 9C 01 02 03 04
+decoded CH2 raw=-100 tick=16909060

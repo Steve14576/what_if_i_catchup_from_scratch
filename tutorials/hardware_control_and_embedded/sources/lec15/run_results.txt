@@ -1,0 +1,321 @@
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+COMPILE hello: exit=0
+
+RUN hello: exit=0
+start
+channel=0
+
+COMPILE flow: exit=0
+
+RUN flow: exit=0
+alarm
+bool high=1 alarm=1
+retry
+after switch
+configure
+convert
+channel=0
+channel=1
+channel=2
+channel=3
+count=4
+reverse=3
+reverse=2
+reverse=1
+reverse=0
+step=0
+step=2
+accepted=0
+accepted=2
+accepted=3
+try=1 ready=0
+try=2 ready=1
+while=0 do=1
+default=0
+tail=0
+tail=2
+pair=0,0
+round complete=0
+pair=1,0
+round complete=1
+short checks=0 result=0
+finish status=-1
+parameter=5
+caller=4
+assigned caller=5
+inner=9
+outer=2
+auto=1,1 static=1,2
+clamp=0,40,100
+recursive=15
+retry success=2 failure=-1 zero=-1
+scan=0,0
+scan=0,1
+returned=-1 caller continues
+
+COMPILE task_0: exit=0
+
+RUN task_0: exit=0
+CH0=0.750V
+CH1=1.500V
+CH2=3.000V
+CH2 alarm
+CH3=4.500V
+CH3 alarm
+valid=4 failures=0 alarms=2
+mean=2.438V
+state=OK
+
+COMPILE task_1: exit=0
+
+RUN task_1: exit=0
+CH0 failed
+CH1=1.500V
+CH2=3.000V
+CH2 alarm
+CH3=4.500V
+CH3 alarm
+valid=3 failures=1 alarms=2
+mean=3.000V
+state=DEGRADED
+
+COMPILE task_2: exit=0
+
+RUN task_2: exit=0
+CH0=0.750V
+CH1 failed
+CH2=3.000V
+CH2 alarm
+CH3=4.500V
+CH3 alarm
+valid=3 failures=1 alarms=2
+mean=2.750V
+state=DEGRADED
+
+COMPILE task_3: exit=0
+
+RUN task_3: exit=0
+CH0 failed
+CH1 failed
+CH2=3.000V
+CH2 alarm
+CH3=4.500V
+CH3 alarm
+valid=2 failures=2 alarms=2
+mean=3.750V
+state=DEGRADED
+
+COMPILE task_4: exit=0
+
+RUN task_4: exit=0
+CH0=0.750V
+CH1=1.500V
+CH2 failed
+CH3=4.500V
+CH3 alarm
+valid=3 failures=1 alarms=1
+mean=2.250V
+state=DEGRADED
+
+COMPILE task_5: exit=0
+
+RUN task_5: exit=0
+CH0 failed
+CH1=1.500V
+CH2 failed
+CH3=4.500V
+CH3 alarm
+valid=2 failures=2 alarms=1
+mean=3.000V
+state=DEGRADED
+
+COMPILE task_6: exit=0
+
+RUN task_6: exit=0
+CH0=0.750V
+CH1 failed
+CH2 failed
+CH3=4.500V
+CH3 alarm
+valid=2 failures=2 alarms=1
+mean=2.625V
+state=DEGRADED
+
+COMPILE task_7: exit=0
+
+RUN task_7: exit=0
+CH0 failed
+CH1 failed
+CH2 failed
+CH3=4.500V
+CH3 alarm
+valid=1 failures=3 alarms=1
+mean=4.500V
+state=DEGRADED
+
+COMPILE task_8: exit=0
+
+RUN task_8: exit=0
+CH0=0.750V
+CH1=1.500V
+CH2=3.000V
+CH2 alarm
+CH3 failed
+valid=3 failures=1 alarms=1
+mean=1.750V
+state=DEGRADED
+
+COMPILE task_9: exit=0
+
+RUN task_9: exit=0
+CH0 failed
+CH1=1.500V
+CH2=3.000V
+CH2 alarm
+CH3 failed
+valid=2 failures=2 alarms=1
+mean=2.250V
+state=DEGRADED
+
+COMPILE task_10: exit=0
+
+RUN task_10: exit=0
+CH0=0.750V
+CH1 failed
+CH2=3.000V
+CH2 alarm
+CH3 failed
+valid=2 failures=2 alarms=1
+mean=1.875V
+state=DEGRADED
+
+COMPILE task_11: exit=0
+
+RUN task_11: exit=0
+CH0 failed
+CH1 failed
+CH2=3.000V
+CH2 alarm
+CH3 failed
+valid=1 failures=3 alarms=1
+mean=3.000V
+state=DEGRADED
+
+COMPILE task_12: exit=0
+
+RUN task_12: exit=0
+CH0=0.750V
+CH1=1.500V
+CH2 failed
+CH3 failed
+valid=2 failures=2 alarms=0
+mean=1.125V
+state=DEGRADED
+
+COMPILE task_13: exit=0
+
+RUN task_13: exit=0
+CH0 failed
+CH1=1.500V
+CH2 failed
+CH3 failed
+valid=1 failures=3 alarms=0
+mean=1.500V
+state=DEGRADED
+
+COMPILE task_14: exit=0
+
+RUN task_14: exit=0
+CH0=0.750V
+CH1 failed
+CH2 failed
+CH3 failed
+valid=1 failures=3 alarms=0
+mean=0.750V
+state=DEGRADED
+
+COMPILE task_15: exit=0
+
+RUN task_15: exit=1
+CH0 failed
+CH1 failed
+CH2 failed
+CH3 failed
+valid=0 failures=4 alarms=0
+mean=none state=FAILED
+
+COMPILE threshold_2_999: exit=0
+
+RUN threshold_2_999: exit=0
+CH0=0.750V
+CH1 failed
+CH2=3.000V
+CH2 alarm
+CH3=4.500V
+CH3 alarm
+valid=3 failures=1 alarms=2
+mean=2.750V
+state=DEGRADED
+
+COMPILE threshold_3_001: exit=0
+
+RUN threshold_3_001: exit=0
+CH0=0.750V
+CH1 failed
+CH2=3.000V
+CH3=4.500V
+CH3 alarm
+valid=3 failures=1 alarms=1
+mean=2.750V
+state=DEGRADED
+
+REJECT syntax 1: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec15-01_c_flow/negative.c: In function 'main':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec15-01_c_flow/negative.c:7:18: error: break statement not within loop or switch
+    7 | int main(void) { break; return 0; }
+      |                  ^~~~~
+
+REJECT syntax 2: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec15-01_c_flow/negative.c:10:8: error: conflicting types for 'measure'; have 'double(int)'
+   10 | double measure(int channel) { return channel; }
+      |        ^~~~~~~
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec15-01_c_flow/negative.c:9:5: note: previous declaration of 'measure' with type 'int(int)'
+    9 | int measure(int channel);
+      |     ^~~~~~~
+
+REJECT syntax 3: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec15-01_c_flow/negative.c: In function 'main':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec15-01_c_flow/negative.c:14:5: error: ISO C forbids nested functions [-Wpedantic]
+   14 |     int nested(void) { return 1; }
+      |     ^~~
+
+REJECT syntax 4: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec15-01_c_flow/negative.c: In function 'missing_return':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec15-01_c_flow/negative.c:20:1: error: control reaches end of non-void function [-Werror=return-type]
+   20 | }
+      | ^
+cc1: all warnings being treated as errors
+
+REJECT syntax 5: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec15-01_c_flow/negative.c:24:5: error: redefinition of 'scan'
+   24 | int scan(void) { return 2; }
+      |     ^~~~
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec15-01_c_flow/negative.c:23:5: note: previous definition of 'scan' with type 'int(void)'
+   23 | int scan(void) { return 1; }
+      |     ^~~~
+
+REJECT link missing: exit=1
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccBsMAg6.o: in function `main':
+main.c:(.text+0x3c): undefined reference to `sample_read'
+/usr/bin/x86_64-linux-gnu-ld.bfd: main.c:(.text+0x71): undefined reference to `sample_volts'
+collect2: error: ld returned 1 exit status
+
+REJECT link duplicate: exit=1
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/cc8dtnMt.o: in function `sample_volts':
+duplicate.c:(.text+0x0): multiple definition of `sample_volts'; /tmp/ccek1nks.o:sample.c:(.text+0x6e): first defined here
+collect2: error: ld returned 1 exit status

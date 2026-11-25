@@ -1,0 +1,1112 @@
+
+PAGE 31
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+5.1.2.2.1 Program startup
+1
+The function called at program startup is named main. The implementation declares no
+prototype for this function. It shall be deﬁned with a return type of int and with no
+parameters:
+int main(void) { /* ... */ }
+or with two parameters (referred to here as argc and argv, though any names may be
+used, as they are local to the function in which they are declared):
+int main(int argc, char *argv[]) { /* ... */ }
+or equivalent;10) or in some other implementation-deﬁned manner.
+2
+If they are declared, the parameters to the main function shall obey the following
+constraints:
+— The value of argc shall be nonnegative.
+— argv[argc] shall be a null pointer.
+— If the value of argc is greater than zero, the array members argv[0] through
+argv[argc-1] inclusive shall contain pointers to strings, which are given
+implementation-deﬁned values by the host environment prior to program startup. The
+intent is to supply to the program information determined prior to program startup
+from elsewhere in the hosted environment. If the host environment is not capable of
+supplying strings with letters in both uppercase and lowercase, the implementation
+shall ensure that the strings are received in lowercase.
+— If the value of argc is greater than zero, the string pointed to by argv[0]
+represents the program name; argv[0][0] shall be the null character if the
+program name is not available from the host environment. If the value of argc is
+greater than one, the strings pointed to by argv[1] through argv[argc-1]
+represent the program parameters.
+— The parameters argc and argv and the strings pointed to by the argv array shall
+be modiﬁable by the program, and retain their last-stored values between program
+startup and program termination.
+5.1.2.2.2 Program execution
+1
+In a hosted environment, a program may use all the functions, macros, type deﬁnitions,
+and objects described in the library clause (clause 7).
+10) Thus, int can be replaced by a typedef name deﬁned as int, or the type of argv can be written as
+char ** argv, and so on.
+§5.1.2.2.2 
+Environment 
+13
+
+PAGE 53
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+6. Language
+6.1 Notation
+1
+In the syntax notation used in this clause, syntactic categories (nonterminals) are
+indicated by italic type, and literal words and character set members (terminals) by bold
+type. A colon (:) following a nonterminal introduces its deﬁnition.
+Alternative
+deﬁnitions are listed on separate lines, except when prefaced by the words ‘‘one of’’. An
+optional symbol is indicated by the subscript ‘‘opt’’, so that
+{ expressionopt }
+indicates an optional expression enclosed in braces.
+2
+When syntactic categories are referred to in the main text, they are not italicized and
+words are separated by spaces instead of hyphens.
+3
+A summary of the language syntax is given in annex A.
+6.2 Concepts
+6.2.1 Scopes of identiﬁers
+1
+An identiﬁer can denote an object; a function; a tag or a member of a structure, union, or
+enumeration; a typedef name; a label name; a macro name; or a macro parameter. The
+same identiﬁer can denote different entities at different points in the program. A member
+of an enumeration is called an enumeration constant. Macro names and macro
+parameters are not considered further here, because prior to the semantic phase of
+program translation any occurrences of macro names in the source ﬁle are replaced by the
+preprocessing token sequences that constitute their macro deﬁnitions.
+2
+For each different entity that an identiﬁer designates, the identiﬁer is visible (i.e., can be
+used) only within a region of program text called its scope. Different entities designated
+by the same identiﬁer either have different scopes, or are in different name spaces. There
+are four kinds of scopes: function, ﬁle, block, and function prototype. (A function
+prototype is a declaration of a function that declares the types of its parameters.)
+3
+A label name is the only kind of identiﬁer that has function scope. It can be used (in a
+goto statement) anywhere in the function in which it appears, and is declared implicitly
+by its syntactic appearance (followed by a : and a statement).
+4
+Every other identiﬁer has scope determined by the placement of its declaration (in a
+declarator or type speciﬁer). If the declarator or type speciﬁer that declares the identiﬁer
+appears outside of any block or list of parameters, the identiﬁer has ﬁle scope, which
+terminates at the end of the translation unit. If the declarator or type speciﬁer that
+declares the identiﬁer appears inside a block or within the list of parameter declarations in
+a function deﬁnition, the identiﬁer has block scope, which terminates at the end of the
+associated block. If the declarator or type speciﬁer that declares the identiﬁer appears
+§6.2.1 
+Language
+35
+
+PAGE 54
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+within the list of parameter declarations in a function prototype (not part of a function
+deﬁnition), the identiﬁer has function prototype scope, which terminates at the end of the
+function declarator. If an identiﬁer designates two different entities in the same name
+space, the scopes might overlap. If so, the scope of one entity (the inner scope) will end
+strictly before the scope of the other entity (the outer scope). Within the inner scope, the
+identiﬁer designates the entity declared in the inner scope; the entity declared in the outer
+scope is hidden (and not visible) within the inner scope.
+5
+Unless explicitly stated otherwise, where this International Standard uses the term
+‘‘identiﬁer’’ to refer to some entity (as opposed to the syntactic construct), it refers to the
+entity in the relevant name space whose declaration is visible at the point the identiﬁer
+occurs.
+6
+Tw o identiﬁers have the same scope if and only if their scopes terminate at the same
+point.
+7
+Structure, union, and enumeration tags have scope that begins just after the appearance of
+the tag in a type speciﬁer that declares the tag. Each enumeration constant has scope that
+begins just after the appearance of its deﬁning enumerator in an enumerator list. Any
+other identiﬁer has scope that begins just after the completion of its declarator.
+8
+As a special case, a type name (which is not a declaration of an identiﬁer) is considered to
+have a scope that begins just after the place within the type name where the omitted
+identiﬁer would appear were it not omitted.
+Forward references: declarations (6.7), function calls (6.5.2.2), function deﬁnitions
+(6.9.1), identiﬁers (6.4.2), macro replacement (6.10.3), name spaces of identiﬁers (6.2.3),
+source ﬁle inclusion (6.10.2), statements (6.8).
+6.2.2 Linkages of identiﬁers
+1
+An identiﬁer declared in different scopes or in the same scope more than once can be
+made to refer to the same object or function by a process called linkage.29) There are
+three kinds of linkage: external, internal, and none.
+2
+In the set of translation units and libraries that constitutes an entire program, each
+declaration of a particular identiﬁer with external linkage denotes the same object or
+function. Within one translation unit, each declaration of an identiﬁer with internal
+linkage denotes the same object or function. Each declaration of an identiﬁer with no
+linkage denotes a unique entity.
+3
+If the declaration of a ﬁle scope identiﬁer for an object or a function contains the storage-
+class speciﬁer static, the identiﬁer has internal linkage.30)
+29) There is no linkage between different identiﬁers.
+36 
+Language
+§6.2.2
+
+PAGE 55
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+4
+For an identiﬁer declared with the storage-class speciﬁer extern in a scope in which a
+prior declaration of that identiﬁer is visible,31) if the prior declaration speciﬁes internal or
+external linkage, the linkage of the identiﬁer at the later declaration is the same as the
+linkage speciﬁed at the prior declaration. If no prior declaration is visible, or if the prior
+declaration speciﬁes no linkage, then the identiﬁer has external linkage.
+5
+If the declaration of an identiﬁer for a function has no storage-class speciﬁer, its linkage
+is determined exactly as if it were declared with the storage-class speciﬁer extern. If
+the declaration of an identiﬁer for an object has ﬁle scope and no storage-class speciﬁer,
+its linkage is external.
+6
+The following identiﬁers have no linkage: an identiﬁer declared to be anything other than
+an object or a function; an identiﬁer declared to be a function parameter; a block scope
+identiﬁer for an object declared without the storage-class speciﬁer extern.
+7
+If, within a translation unit, the same identiﬁer appears with both internal and external
+linkage, the behavior is undeﬁned.
+Forward references: declarations (6.7), expressions (6.5), external deﬁnitions (6.9),
+statements (6.8).
+6.2.3 Name spaces of identiﬁers
+1
+If more than one declaration of a particular identiﬁer is visible at any point in a
+translation unit, the syntactic context disambiguates uses that refer to different entities.
+Thus, there are separate name spaces for various categories of identiﬁers, as follows:
+— label names (disambiguated by the syntax of the label declaration and use);
+— the tags of structures, unions, and enumerations (disambiguated by following any32)
+of the keywords struct, union, or enum);
+— the members of structures or unions; each structure or union has a separate name
+space for its members (disambiguated by the type of the expression used to access the
+member via the . or -> operator);
+— all other identiﬁers, called ordinary identiﬁers (declared in ordinary declarators or as
+enumeration constants).
+Forward references:
+enumeration speciﬁers (6.7.2.2), labeled statements (6.8.1),
+structure and union speciﬁers (6.7.2.1), structure and union members (6.5.2.3), tags
+(6.7.2.3), the goto statement (6.8.6.1).
+30) A function declaration can contain the storage-class speciﬁer static only if it is at ﬁle scope; see
+6.7.1.
+31) As speciﬁed in 6.2.1, the later declaration might hide the prior declaration.
+32) There is only one name space for tags even though three are possible.
+§6.2.3 
+Language
+37
+
+PAGE 56
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+6.2.4 Storage durations of objects
+1
+An object has a storage duration that determines its lifetime. There are four storage
+durations: static, thread, automatic, and allocated. Allocated storage is described in
+7.22.3.
+2
+The lifetime of an object is the portion of program execution during which storage is
+guaranteed to be reserved for it. An object exists, has a constant address,33) and retains
+its last-stored value throughout its lifetime.34) If an object is referred to outside of its
+lifetime, the behavior is undeﬁned. The value of a pointer becomes indeterminate when
+the object it points to (or just past) reaches the end of its lifetime.
+3
+An object whose identiﬁer is declared without the storage-class speciﬁer
+_Thread_local, and either with external or internal linkage or with the storage-class
+speciﬁer static, has static storage duration. Its lifetime is the entire execution of the
+program and its stored value is initialized only once, prior to program startup.
+4
+An object whose identiﬁer is declared with the storage-class speciﬁer _Thread_local
+has thread storage duration. Its lifetime is the entire execution of the thread for which it
+is created, and its stored value is initialized when the thread is started. There is a distinct
+object per thread, and use of the declared name in an expression refers to the object
+associated with the thread evaluating the expression. The result of attempting to
+indirectly access an object with thread storage duration from a thread other than the one
+with which the object is associated is implementation-deﬁned.
+5
+An object whose identiﬁer is declared with no linkage and without the storage-class
+speciﬁer static has automatic storage duration, as do some compound literals. The
+result of attempting to indirectly access an object with automatic storage duration from a
+thread other than the one with which the object is associated is implementation-deﬁned.
+6
+For such an object that does not have a variable length array type, its lifetime extends
+from entry into the block with which it is associated until execution of that block ends in
+any way. (Entering an enclosed block or calling a function suspends, but does not end,
+execution of the current block.) If the block is entered recursively, a new instance of the
+object is created each time. The initial value of the object is indeterminate. If an
+initialization is speciﬁed for the object, it is performed each time the declaration or
+compound literal is reached in the execution of the block; otherwise, the value becomes
+indeterminate each time the declaration is reached.
+33) The term ‘‘constant address’’ means that two pointers to the object constructed at possibly different
+times will compare equal. The address may be different during two different executions of the same
+program.
+34) In the case of a volatile object, the last store need not be explicit in the program.
+38 
+Language
+§6.2.4
+
+PAGE 99
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+6.5.2.2 Function calls
+Constraints
+1
+The expression that denotes the called function92) shall have type pointer to function
+returning void or returning a complete object type other than an array type.
+2
+If the expression that denotes the called function has a type that includes a prototype, the
+number of arguments shall agree with the number of parameters. Each argument shall
+have a type such that its value may be assigned to an object with the unqualiﬁed version
+of the type of its corresponding parameter.
+Semantics
+3
+A postﬁx expression followed by parentheses () containing a possibly empty, comma-
+separated list of expressions is a function call. The postﬁx expression denotes the called
+function. The list of expressions speciﬁes the arguments to the function.
+4
+An argument may be an expression of any complete object type. In preparing for the call
+to a function, the arguments are evaluated, and each parameter is assigned the value of the
+corresponding argument.93)
+5
+If the expression that denotes the called function has type pointer to function returning an
+object type, the function call expression has the same type as that object type, and has the
+value determined as speciﬁed in 6.8.6.4. Otherwise, the function call has type void.
+6
+If the expression that denotes the called function has a type that does not include a
+prototype, the integer promotions are performed on each argument, and arguments that
+have type float are promoted to double. These are called the default argument
+promotions. If the number of arguments does not equal the number of parameters, the
+behavior is undeﬁned. If the function is deﬁned with a type that includes a prototype, and
+either the prototype ends with an ellipsis (, ...) or the types of the arguments after
+promotion are not compatible with the types of the parameters, the behavior is undeﬁned.
+If the function is deﬁned with a type that does not include a prototype, and the types of
+the arguments after promotion are not compatible with those of the parameters after
+promotion, the behavior is undeﬁned, except for the following cases:
+— one promoted type is a signed integer type, the other promoted type is the
+corresponding unsigned integer type, and the value is representable in both types;
+92) Most often, this is the result of converting an identiﬁer that is a function designator.
+93) A function may change the values of its parameters, but these changes cannot affect the values of the
+arguments. On the other hand, it is possible to pass a pointer to an object, and the function may
+change the value of the object pointed to. A parameter declared to have array or function type is
+adjusted to have a pointer type as described in 6.9.1.
+§6.5.2.2 
+Language
+81
+
+PAGE 100
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+— both types are pointers to qualiﬁed or unqualiﬁed versions of a character type or
+void.
+7
+If the expression that denotes the called function has a type that does include a prototype,
+the arguments are implicitly converted, as if by assignment, to the types of the
+corresponding parameters, taking the type of each parameter to be the unqualiﬁed version
+of its declared type. The ellipsis notation in a function prototype declarator causes
+argument type conversion to stop after the last declared parameter. The default argument
+promotions are performed on trailing arguments.
+8
+No other conversions are performed implicitly; in particular, the number and types of
+arguments are not compared with those of the parameters in a function deﬁnition that
+does not include a function prototype declarator.
+9
+If the function is deﬁned with a type that is not compatible with the type (of the
+expression) pointed to by the expression that denotes the called function, the behavior is
+undeﬁned.
+10
+There is a sequence point after the evaluations of the function designator and the actual
+arguments but before the actual call. Every evaluation in the calling function (including
+other function calls) that is not otherwise speciﬁcally sequenced before or after the
+execution of the body of the called function is indeterminately sequenced with respect to
+the execution of the called function.94)
+11
+Recursive function calls shall be permitted, both directly and indirectly through any chain
+of other functions.
+12
+EXAMPLE 
+In the function call
+(*pf[f1()]) (f2(), f3() + f4())
+the functions f1, f2, f3, and f4 may be called in any order. All side effects have to be completed before
+the function pointed to by pf[f1()] is called.
+Forward references:
+function declarators (including prototypes) (6.7.6.3), function
+deﬁnitions (6.9.1), the return statement (6.8.6.4), simple assignment (6.5.16.1).
+6.5.2.3 Structure and union members
+Constraints
+1
+The ﬁrst operand of the . operator shall have an atomic, qualiﬁed, or unqualiﬁed
+structure or union type, and the second operand shall name a member of that type.
+2
+The ﬁrst operand of the -> operator shall have type ‘‘pointer to atomic, qualiﬁed, or
+unqualiﬁed structure’’ or ‘‘pointer to atomic, qualiﬁed, or unqualiﬁed union’’, and the
+second operand shall name a member of the type pointed to.
+94) In other words, function executions do not ‘‘interleave’’ with each other.
+82 
+Language
+§6.5.2.3
+
+PAGE 164
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+6.8 Statements and blocks
+Syntax
+1
+statement:
+labeled-statement
+compound-statement
+expression-statement
+selection-statement
+iteration-statement
+jump-statement
+Semantics
+2
+A statement speciﬁes an action to be performed. Except as indicated, statements are
+executed in sequence.
+3
+A block allows a set of declarations and statements to be grouped into one syntactic unit.
+The initializers of objects that have automatic storage duration, and the variable length
+array declarators of ordinary identiﬁers with block scope, are evaluated and the values are
+stored in the objects (including storing an indeterminate value in objects without an
+initializer) each time the declaration is reached in the order of execution, as if it were a
+statement, and within each declaration in the order that declarators appear.
+4
+A full expression is an expression that is not part of another expression or of a declarator.
+Each of the following is a full expression: an initializer that is not part of a compound
+literal; the expression in an expression statement; the controlling expression of a selection
+statement (if or switch); the controlling expression of a while or do statement; each
+of the (optional) expressions of a for statement; the (optional) expression in a return
+statement. There is a sequence point between the evaluation of a full expression and the
+evaluation of the next full expression to be evaluated.
+Forward references:
+expression and null statements (6.8.3), selection statements
+(6.8.4), iteration statements (6.8.5), the return statement (6.8.6.4).
+6.8.1 Labeled statements
+Syntax
+1
+labeled-statement:
+identiﬁer : statement
+case constant-expression : statement
+default : statement
+Constraints
+2
+A case or default label shall appear only in a switch statement. Further
+constraints on such labels are discussed under the switch statement.
+146 
+Language
+§6.8.1
+
+PAGE 165
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+3
+Label names shall be unique within a function.
+Semantics
+4
+Any statement may be preceded by a preﬁx that declares an identiﬁer as a label name.
+Labels in themselves do not alter the ﬂow of control, which continues unimpeded across
+them.
+Forward references: the goto statement (6.8.6.1), the switch statement (6.8.4.2).
+6.8.2 Compound statement
+Syntax
+1
+compound-statement:
+{ block-item-listopt }
+block-item-list:
+block-item
+block-item-list block-item
+block-item:
+declaration
+statement
+Semantics
+2
+A compound statement is a block.
+6.8.3 Expression and null statements
+Syntax
+1
+expression-statement:
+expressionopt ;
+Semantics
+2
+The expression in an expression statement is evaluated as a void expression for its side
+effects.153)
+3
+A null statement (consisting of just a semicolon) performs no operations.
+4
+EXAMPLE 1
+If a function call is evaluated as an expression statement for its side effects only, the
+discarding of its value may be made explicit by converting the expression to a void expression by means of
+a cast:
+int p(int);
+/* ... */
+(void)p(0);
+153) Such as assignments, and function calls which have side effects.
+§6.8.3 
+Language
+147
+
+PAGE 166
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+5
+EXAMPLE 2
+In the program fragment
+char *s;
+/* ... */
+while (*s++ != '\0')
+;
+a null statement is used to supply an empty loop body to the iteration statement.
+6
+EXAMPLE 3
+A null statement may also be used to carry a label just before the closing } of a compound
+statement.
+while (loop1) {
+/* ... */
+while (loop2) {
+/* ... */
+if (want_out)
+goto end_loop1;
+/* ... */
+}
+/* ... */
+end_loop1: ;
+}
+Forward references: iteration statements (6.8.5).
+6.8.4 Selection statements
+Syntax
+1
+selection-statement:
+if ( expression ) statement
+if ( expression ) statement else statement
+switch ( expression ) statement
+Semantics
+2
+A selection statement selects among a set of statements depending on the value of a
+controlling expression.
+3
+A selection statement is a block whose scope is a strict subset of the scope of its
+enclosing block. Each associated substatement is also a block whose scope is a strict
+subset of the scope of the selection statement.
+6.8.4.1 The if statement
+Constraints
+1
+The controlling expression of an if statement shall have scalar type.
+Semantics
+2
+In both forms, the ﬁrst substatement is executed if the expression compares unequal to 0.
+In the else form, the second substatement is executed if the expression compares equal
+148 
+Language
+§6.8.4.1
+
+PAGE 167
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+to 0. If the ﬁrst substatement is reached via a label, the second substatement is not
+executed.
+3
+An else is associated with the lexically nearest preceding if that is allowed by the
+syntax.
+6.8.4.2 The switch statement
+Constraints
+1
+The controlling expression of a switch statement shall have integer type.
+2
+If a switch statement has an associated case or default label within the scope of an
+identiﬁer with a variably modiﬁed type, the entire switch statement shall be within the
+scope of that identiﬁer.154)
+3
+The expression of each case label shall be an integer constant expression and no two of
+the case constant expressions in the same switch statement shall have the same value
+after conversion. There may be at most one default label in a switch statement.
+(Any enclosed switch statement may have a default label or case constant
+expressions with values that duplicate case constant expressions in the enclosing
+switch statement.)
+Semantics
+4
+A switch statement causes control to jump to, into, or past the statement that is the
+switch body, depending on the value of a controlling expression, and on the presence of a
+default label and the values of any case labels on or in the switch body. A case or
+default label is accessible only within the closest enclosing switch statement.
+5
+The integer promotions are performed on the controlling expression. The constant
+expression in each case label is converted to the promoted type of the controlling
+expression. If a converted value matches that of the promoted controlling expression,
+control jumps to the statement following the matched case label. Otherwise, if there is
+a default label, control jumps to the labeled statement. If no converted case constant
+expression matches and there is no default label, no part of the switch body is
+executed.
+Implementation limits
+6
+As discussed in 5.2.4.1, the implementation may limit the number of case values in a
+switch statement.
+154) That is, the declaration either precedes the switch statement, or it follows the last case or
+default label associated with the switch that is in the block containing the declaration.
+§6.8.4.2 
+Language
+149
+
+PAGE 168
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+7
+EXAMPLE 
+In the artiﬁcial program fragment
+switch (expr)
+{
+int i = 4;
+f(i);
+case 0:
+i = 17;
+/* falls through into default code */
+default:
+printf("%d\n", i);
+}
+the object whose identiﬁer is i exists with automatic storage duration (within the block) but is never
+initialized, and thus if the controlling expression has a nonzero value, the call to the printf function will
+access an indeterminate value. Similarly, the call to the function f cannot be reached.
+6.8.5 Iteration statements
+Syntax
+1
+iteration-statement:
+while ( expression ) statement
+do statement while ( expression ) ;
+for ( expressionopt ; expressionopt ; expressionopt ) statement
+for ( declaration expressionopt ; expressionopt ) statement
+Constraints
+2
+The controlling expression of an iteration statement shall have scalar type.
+3
+The declaration part of a for statement shall only declare identiﬁers for objects having
+storage class auto or register.
+Semantics
+4
+An iteration statement causes a statement called the loop body to be executed repeatedly
+until the controlling expression compares equal to 0. The repetition occurs regardless of
+whether the loop body is entered from the iteration statement or by a jump.155)
+5
+An iteration statement is a block whose scope is a strict subset of the scope of its
+enclosing block. The loop body is also a block whose scope is a strict subset of the scope
+of the iteration statement.
+6
+An iteration statement whose controlling expression is not a constant expression,156) that
+performs no input/output operations, does not access volatile objects, and performs no
+synchronization or atomic operations in its body, controlling expression, or (in the case of
+155) Code jumped over is not executed. In particular, the controlling expression of a for or while
+statement is not evaluated before entering the loop body, nor is clause-1 of a for statement.
+156) An omitted controlling expression is replaced by a nonzero constant, which is a constant expression.
+150 
+Language
+§6.8.5
+
+PAGE 169
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+a for statement) its expression-3, may be assumed by the implementation to
+terminate.157)
+6.8.5.1 The while statement
+1
+The evaluation of the controlling expression takes place before each execution of the loop
+body.
+6.8.5.2 The do statement
+1
+The evaluation of the controlling expression takes place after each execution of the loop
+body.
+6.8.5.3 The for statement
+1
+The statement
+for ( clause-1 ; expression-2 ; expression-3 ) statement
+behaves as follows: The expression expression-2 is the controlling expression that is
+evaluated before each execution of the loop body.
+The expression expression-3 is
+evaluated as a void expression after each execution of the loop body. If clause-1 is a
+declaration, the scope of any identiﬁers it declares is the remainder of the declaration and
+the entire loop, including the other two expressions; it is reached in the order of execution
+before the ﬁrst evaluation of the controlling expression. If clause-1 is an expression, it is
+evaluated as a void expression before the ﬁrst evaluation of the controlling expression.158)
+2
+Both clause-1 and expression-3 can be omitted. An omitted expression-2 is replaced by a
+nonzero constant.
+6.8.6 Jump statements
+Syntax
+1
+jump-statement:
+goto identiﬁer ;
+continue ;
+break ;
+return expressionopt ;
+157) This is intended to allow compiler transformations such as removal of empty loops even when
+termination cannot be proven.
+158) Thus, clause-1 speciﬁes initialization for the loop, possibly declaring one or more variables for use in
+the loop; the controlling expression, expression-2, speciﬁes an evaluation made before each iteration,
+such that execution of the loop continues until the expression compares equal to 0; and expression-3
+speciﬁes an operation (such as incrementing) that is performed after each iteration.
+§6.8.6 
+Language
+151
+
+PAGE 170
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+Semantics
+2
+A jump statement causes an unconditional jump to another place.
+6.8.6.1 The goto statement
+Constraints
+1
+The identiﬁer in a goto statement shall name a label located somewhere in the enclosing
+function. A goto statement shall not jump from outside the scope of an identiﬁer having
+a variably modiﬁed type to inside the scope of that identiﬁer.
+Semantics
+2
+A goto statement causes an unconditional jump to the statement preﬁxed by the named
+label in the enclosing function.
+3
+EXAMPLE 1
+It is sometimes convenient to jump into the middle of a complicated set of statements. The
+following outline presents one possible approach to a problem based on these three assumptions:
+1. The general initialization code accesses objects only visible to the current function.
+2. The general initialization code is too large to warrant duplication.
+3. The code to determine the next operation is at the head of the loop. (To allow it to be reached by
+continue statements, for example.)
+/* ... */
+goto first_time;
+for (;;) {
+// determine next operation
+/* ... */
+if (need to reinitialize) {
+// reinitialize-only code
+/* ... */
+first_time:
+// general initialization code
+/* ... */
+continue;
+}
+// handle other operations
+/* ... */
+}
+152 
+Language
+§6.8.6.1
+
+PAGE 171
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+4
+EXAMPLE 2
+A goto statement is not allowed to jump past any declarations of objects with variably
+modiﬁed types. A jump within the scope, however, is permitted.
+goto lab3;
+// invalid: going INTO scope of VLA.
+{
+double a[n];
+a[j] = 4.4;
+lab3:
+a[j] = 3.3;
+goto lab4;
+// valid: going WITHIN scope of VLA.
+a[j] = 5.5;
+lab4:
+a[j] = 6.6;
+}
+goto lab4;
+// invalid: going INTO scope of VLA.
+6.8.6.2 The continue statement
+Constraints
+1
+A continue statement shall appear only in or as a loop body.
+Semantics
+2
+A continue statement causes a jump to the loop-continuation portion of the smallest
+enclosing iteration statement; that is, to the end of the loop body. More precisely, in each
+of the statements
+while (/* ... */) {
+/* ... */
+continue;
+/* ... */
+contin: ;
+}
+do {
+/* ... */
+continue;
+/* ... */
+contin: ;
+} while (/* ... */);
+for (/* ... */) {
+/* ... */
+continue;
+/* ... */
+contin: ;
+}
+unless the continue statement shown is in an enclosed iteration statement (in which
+case it is interpreted within that statement), it is equivalent to goto contin;.159)
+6.8.6.3 The break statement
+Constraints
+1
+A break statement shall appear only in or as a switch body or loop body.
+Semantics
+2
+A break statement terminates execution of the smallest enclosing switch or iteration
+statement.
+159) Following the contin: label is a null statement.
+§6.8.6.3 
+Language
+153
+
+PAGE 172
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+6.8.6.4 The return statement
+Constraints
+1
+A return statement with an expression shall not appear in a function whose return type
+is void. A return statement without an expression shall only appear in a function
+whose return type is void.
+Semantics
+2
+A return statement terminates execution of the current function and returns control to
+its caller. A function may have any number of return statements.
+3
+If a return statement with an expression is executed, the value of the expression is
+returned to the caller as the value of the function call expression. If the expression has a
+type different from the return type of the function in which it appears, the value is
+converted as if by assignment to an object having the return type of the function.160)
+4
+EXAMPLE 
+In:
+struct s { double i; } f(void);
+union {
+struct {
+int f1;
+struct s f2;
+} u1;
+struct {
+struct s f3;
+int f4;
+} u2;
+} g;
+struct s f(void)
+{
+return g.u1.f2;
+}
+/* ... */
+g.u2.f3 = f();
+there is no undeﬁned behavior, although there would be if the assignment were done directly (without using
+a function call to fetch the value).
+160) The return statement is not an assignment. The overlap restriction of subclause 6.5.16.1 does not
+apply to the case of function return. The representation of ﬂoating-point values may have wider range
+or precision than implied by the type; a cast may be used to remove this extra range and precision.
+154 
+Language
+§6.8.6.4
+
+PAGE 173
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+6.9 External deﬁnitions
+Syntax
+1
+translation-unit:
+external-declaration
+translation-unit external-declaration
+external-declaration:
+function-deﬁnition
+declaration
+Constraints
+2
+The storage-class speciﬁers auto and register shall not appear in the declaration
+speciﬁers in an external declaration.
+3
+There shall be no more than one external deﬁnition for each identiﬁer declared with
+internal linkage in a translation unit. Moreover, if an identiﬁer declared with internal
+linkage is used in an expression (other than as a part of the operand of a sizeof or
+_Alignof operator whose result is an integer constant), there shall be exactly one
+external deﬁnition for the identiﬁer in the translation unit.
+Semantics
+4
+As discussed in 5.1.1.1, the unit of program text after preprocessing is a translation unit,
+which consists of a sequence of external declarations. These are described as ‘‘external’’
+because they appear outside any function (and hence have ﬁle scope). As discussed in
+6.7, a declaration that also causes storage to be reserved for an object or a function named
+by the identiﬁer is a deﬁnition.
+5
+An external deﬁnition is an external declaration that is also a deﬁnition of a function
+(other than an inline deﬁnition) or an object. If an identiﬁer declared with external
+linkage is used in an expression (other than as part of the operand of a sizeof or
+_Alignof operator whose result is an integer constant), somewhere in the entire
+program there shall be exactly one external deﬁnition for the identiﬁer; otherwise, there
+shall be no more than one.161)
+161) Thus, if an identiﬁer declared with external linkage is not used in an expression, there need be no
+external deﬁnition for it.
+§6.9 
+Language
+155
+
+PAGE 174
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+6.9.1 Function deﬁnitions
+Syntax
+1
+function-deﬁnition:
+declaration-speciﬁers declarator declaration-listopt compound-statement
+declaration-list:
+declaration
+declaration-list declaration
+Constraints
+2
+The identiﬁer declared in a function deﬁnition (which is the name of the function) shall
+have a function type, as speciﬁed by the declarator portion of the function deﬁnition.162)
+3
+The return type of a function shall be void or a complete object type other than array
+type.
+4
+The storage-class speciﬁer, if any, in the declaration speciﬁers shall be either extern or
+static.
+5
+If the declarator includes a parameter type list, the declaration of each parameter shall
+include an identiﬁer, except for the special case of a parameter list consisting of a single
+parameter of type void, in which case there shall not be an identiﬁer. No declaration list
+shall follow.
+6
+If the declarator includes an identiﬁer list, each declaration in the declaration list shall
+have at least one declarator, those declarators shall declare only identiﬁers from the
+identiﬁer list, and every identiﬁer in the identiﬁer list shall be declared. An identiﬁer
+declared as a typedef name shall not be redeclared as a parameter. The declarations in the
+declaration list shall contain no storage-class speciﬁer other than register and no
+initializations.
+162) The intent is that the type category in a function deﬁnition cannot be inherited from a typedef:
+typedef int F(void);
+// type F is ‘‘function with no parameters
+//
+returning int’’
+F f, g;
+// f and g both have type compatible with F
+F f { /* ... */ }
+// WRONG: syntax/constraint error
+F g() { /* ... */ }
+// WRONG: declares that g returns a function
+int f(void) { /* ... */ }
+// RIGHT: f has type compatible with F
+int g() { /* ... */ }
+// RIGHT: g has type compatible with F
+F *e(void) { /* ... */ }
+// e returns a pointer to a function
+F *((e))(void) { /* ... */ }
+// same: parentheses irrelevant
+int (*fp)(void);
+// fp points to a function that has type F
+F *Fp; 
+// Fp points to a function that has type F
+156 
+Language
+§6.9.1
+
+PAGE 175
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+Semantics
+7
+The declarator in a function deﬁnition speciﬁes the name of the function being deﬁned
+and the identiﬁers of its parameters. If the declarator includes a parameter type list, the
+list also speciﬁes the types of all the parameters; such a declarator also serves as a
+function prototype for later calls to the same function in the same translation unit. If the
+declarator includes an identiﬁer list,163) the types of the parameters shall be declared in a
+following declaration list. In either case, the type of each parameter is adjusted as
+described in 6.7.6.3 for a parameter type list; the resulting type shall be a complete object
+type.
+8
+If a function that accepts a variable number of arguments is deﬁned without a parameter
+type list that ends with the ellipsis notation, the behavior is undeﬁned.
+9
+Each parameter has automatic storage duration; its identiﬁer is an lvalue.164) The layout
+of the storage for parameters is unspeciﬁed.
+10
+On entry to the function, the size expressions of each variably modiﬁed parameter are
+evaluated and the value of each argument expression is converted to the type of the
+corresponding parameter as if by assignment.
+(Array expressions and function
+designators as arguments were converted to pointers before the call.)
+11
+After all parameters have been assigned, the compound statement that constitutes the
+body of the function deﬁnition is executed.
+12
+If the } that terminates a function is reached, and the value of the function call is used by
+the caller, the behavior is undeﬁned.
+13
+EXAMPLE 1
+In the following:
+extern int max(int a, int b)
+{
+return a > b ? a : b;
+}
+extern is the storage-class speciﬁer and int is the type speciﬁer; max(int a,
+int b) is the
+function declarator; and
+{ return a > b ? a : b; }
+is the function body. The following similar deﬁnition uses the identiﬁer-list form for the parameter
+declarations:
+163) See ‘‘future language directions’’ (6.11.7).
+164) A parameter identiﬁer cannot be redeclared in the function body except in an enclosed block.
+§6.9.1 
+Language
+157
+
+PAGE 182
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+5
+Preprocessing directives of the forms
+# ifdef
+identiﬁer new-line groupopt
+# ifndef identiﬁer new-line groupopt
+check whether the identiﬁer is or is not currently deﬁned as a macro name. Their
+conditions are equivalent to #if defined identiﬁer and #if !defined identiﬁer
+respectively.
+6
+Each directive’s condition is checked in order. If it evaluates to false (zero), the group
+that it controls is skipped: directives are processed only through the name that determines
+the directive in order to keep track of the level of nested conditionals; the rest of the
+directives’ preprocessing tokens are ignored, as are the other preprocessing tokens in the
+group. Only the ﬁrst group whose control condition evaluates to true (nonzero) is
+processed. If none of the conditions evaluates to true, and there is a #else directive, the
+group controlled by the #else is processed; lacking a #else directive, all the groups
+until the #endif are skipped.169)
+Forward references: macro replacement (6.10.3), source ﬁle inclusion (6.10.2), largest
+integer types (7.20.1.5).
+6.10.2 Source ﬁle inclusion
+Constraints
+1
+A #include directive shall identify a header or source ﬁle that can be processed by the
+implementation.
+Semantics
+2
+A preprocessing directive of the form
+# include <h-char-sequence> new-line
+searches a sequence of implementation-deﬁned places for a header identiﬁed uniquely by
+the speciﬁed sequence between the < and > delimiters, and causes the replacement of that
+directive by the entire contents of the header. How the places are speciﬁed or the header
+identiﬁed is implementation-deﬁned.
+3
+A preprocessing directive of the form
+# include "q-char-sequence" new-line
+causes the replacement of that directive by the entire contents of the source ﬁle identiﬁed
+by the speciﬁed sequence between the " delimiters. The named source ﬁle is searched
+169) As indicated by the syntax, a preprocessing token shall not follow a #else or #endif directive
+before the terminating new-line character. Howev er, comments may appear anywhere in a source ﬁle,
+including within a preprocessing directive.
+164 
+Language
+§6.10.2
+
+PAGE 183
+N1570 
+Committee Draft — April 12, 2011
+ISO/IEC 9899:201x
+for in an implementation-deﬁned manner. If this search is not supported, or if the search
+fails, the directive is reprocessed as if it read
+# include <h-char-sequence> new-line
+with the identical contained sequence (including > characters, if any) from the original
+directive.
+4
+A preprocessing directive of the form
+# include pp-tokens new-line
+(that does not match one of the two previous forms) is permitted. The preprocessing
+tokens after include in the directive are processed just as in normal text. (Each
+identiﬁer currently deﬁned as a macro name is replaced by its replacement list of
+preprocessing tokens.) The directive resulting after all replacements shall match one of
+the two previous forms.170) The method by which a sequence of preprocessing tokens
+between a < and a > preprocessing token pair or a pair of " characters is combined into a
+single header name preprocessing token is implementation-deﬁned.
+5
+The implementation shall provide unique mappings for sequences consisting of one or
+more nondigits or digits (6.4.2.1) followed by a period (.) and a single nondigit. The
+ﬁrst character shall not be a digit. The implementation may ignore distinctions of
+alphabetical case and restrict the mapping to eight signiﬁcant characters before the
+period.
+6
+A #include preprocessing directive may appear in a source ﬁle that has been read
+because of a #include directive in another ﬁle, up to an implementation-deﬁned
+nesting limit (see 5.2.4.1).
+7
+EXAMPLE 1
+The most common uses of #include preprocessing directives are as in the following:
+#include <stdio.h>
+#include "myprog.h"
+170) Note that adjacent string literals are not concatenated into a single string literal (see the translation
+phases in 5.1.1.2); thus, an expansion that results in two string literals is an invalid directive.
+§6.10.2 
+Language
+165
+
+PAGE 184
+ISO/IEC 9899:201x
+Committee Draft — April 12, 2011
+N1570
+8
+EXAMPLE 2
+This illustrates macro-replaced #include directives:
+#if VERSION == 1
+#define INCFILE
+"vers1.h"
+#elif VERSION == 2
+#define INCFILE
+"vers2.h" 
+// and so on
+#else
+#define INCFILE
+"versN.h"
+#endif
+#include INCFILE
+Forward references: macro replacement (6.10.3).
+6.10.3 Macro replacement
+Constraints
+1
+Tw o replacement lists are identical if and only if the preprocessing tokens in both have
+the same number, ordering, spelling, and white-space separation, where all white-space
+separations are considered identical.
+2
+An identiﬁer currently deﬁned as an object-like macro shall not be redeﬁned by another
+#define preprocessing directive unless the second deﬁnition is an object-like macro
+deﬁnition and the two replacement lists are identical. Likewise, an identiﬁer currently
+deﬁned as a function-like macro shall not be redeﬁned by another #define
+preprocessing directive unless the second deﬁnition is a function-like macro deﬁnition
+that has the same number and spelling of parameters, and the two replacement lists are
+identical.
+3
+There shall be white-space between the identiﬁer and the replacement list in the deﬁnition
+of an object-like macro.
+4
+If the identiﬁer-list in the macro deﬁnition does not end with an ellipsis, the number of
+arguments (including those arguments consisting of no preprocessing tokens) in an
+invocation of a function-like macro shall equal the number of parameters in the macro
+deﬁnition. Otherwise, there shall be more arguments in the invocation than there are
+parameters in the macro deﬁnition (excluding the ...). There shall exist a )
+preprocessing token that terminates the invocation.
+5
+The identiﬁer _ _VA_ARGS_ _ shall occur only in the replacement-list of a function-like
+macro that uses the ellipsis notation in the parameters.
+6
+A parameter identiﬁer in a function-like macro shall be uniquely declared within its
+scope.
+Semantics
+7
+The identiﬁer immediately following the define is called the macro name. There is one
+name space for macro names. Any white-space characters preceding or following the
+replacement list of preprocessing tokens are not considered part of the replacement list
+166 
+Language
+§6.10.3

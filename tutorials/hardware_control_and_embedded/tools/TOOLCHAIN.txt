@@ -1,0 +1,8 @@
+工具：w64devkit（便携GCC，仅用于本课程PC侧C实验）
+版本：2.11.0
+来源：https://github.com/skeeto/w64devkit/releases/download/v2.11.0/w64devkit-x64-2.11.0.7z.exe
+压缩包SHA-256：54c2bb9962e8a30c8270e34c5efc3d5fee579f53087fa7d435b95fbba2af7b2b
+压缩包字节数：68801240
+安装方式：下载自解压包后静默解压到本目录；未安装系统程序、未修改PATH。
+证据边界：PC(x86-64)上int为32位等结果不代表AVR/STM32目标；
+本目录可整体删除，删除后第14讲正文与C示例仍可按附带的预期输出阅读。
