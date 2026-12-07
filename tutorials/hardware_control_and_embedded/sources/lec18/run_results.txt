@@ -1,0 +1,97 @@
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+FILE stages:
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec18-01_c_build/_build_lec18/stage.o: ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), not stripped
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec18-01_c_build/_build_lec18/stage:   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=06e9c3f85319fad30efabae2bc75b8396a09c0e8, for GNU/Linux 3.2.0, not stripped
+
+RUN stage: L18 init=100 zero=1 limit=32 square=49
+
+READELF header:
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Position-Independent Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x1060
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          14128 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         14
+  Size of section headers:           64 (bytes)
+  Number of section headers:         31
+  Section header string table index: 30
+
+NM:
+0000000000003dc8 d _DYNAMIC
+0000000000003fb8 d _GLOBAL_OFFSET_TABLE_
+0000000000002000 R _IO_stdin_used
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+0000000000002140 r __FRAME_END__
+0000000000002038 r __GNU_EH_FRAME_HDR
+0000000000004018 D __TMC_END__
+0000000000002178 r __abi_tag
+0000000000004014 B __bss_start
+                 w __cxa_finalize@GLIBC_2.2.5
+0000000000004000 D __data_start
+0000000000001100 t __do_global_dtors_aux
+0000000000003dc0 d __do_global_dtors_aux_fini_array_entry
+0000000000004008 D __dso_handle
+0000000000003db8 d __frame_dummy_init_array_entry
+                 w __gmon_start__
+                 U __libc_start_main@GLIBC_2.34
+0000000000004014 D _edata
+0000000000004020 B _end
+00000000000011b8 T _fini
+0000000000001000 T _init
+0000000000001060 T _start
+0000000000004014 b completed.0
+0000000000004000 W data_start
+0000000000001090 t deregister_tm_clones
+0000000000001140 t frame_dummy
+0000000000004010 D initialized
+0000000000002008 R limit
+000000000000115c T main
+                 U printf@GLIBC_2.2.5
+00000000000010c0 t register_tm_clones
+0000000000001149 T square
+000000000000200c r tag
+0000000000004018 B uninitialized
+
+MAP: sections and symbols confirmed
+RUN app: scaled=16
+
+REJECT duplicate:
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/cc66F9ve.o: in function `conflict':
+duplicate_b.c:(.text+0x0): multiple definition of `conflict'; /tmp/cckZQPzk.o:duplicate_a.c:(.text+0x0): first defined here
+/usr/bin/x86_64-linux-gnu-ld.bfd: /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o: in function `_start':
+(.text+0x1b): undefined reference to `main'
+collect2: error: ld returned 1 exit status
+
+REJECT undefined:
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccCpy4M6.o: in function `main':
+missing.c:(.text+0xe): undefined reference to `not_defined_anywhere'
+collect2: error: ld returned 1 exit status
+
+REJECT no-main (crt0 evidence):
+/usr/bin/x86_64-linux-gnu-ld.bfd: /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o: in function `_start':
+(.text+0x1b): undefined reference to `main'
+collect2: error: ld returned 1 exit status
+
+HEX first/last: :10035000040000001400000003000000474E550098 ... :00000001FF; bin=15556 bytes
+CROSS compile (w64devkit): exit=0
+
+CROSS vs HOST:
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec18-01_c_build/_build_lec18/stage_win.o: x86-64 COFF object file, no line number info, not stripped, 7 sections, symbol offset=0x2b4, 26 symbols, 1st section name ".text", 2nd section name ".data"
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec18-01_c_build/_build_lec18/stage.o:     ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), not stripped

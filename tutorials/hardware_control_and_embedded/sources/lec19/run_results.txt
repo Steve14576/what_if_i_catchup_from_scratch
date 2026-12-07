@@ -1,0 +1,11 @@
+WSL gcc: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+w64devkit gcc: gcc.exe (GCC) 16.2.0 target=x86_64-w64-mingw32
+Windows PATH: no gcc (w64devkit used by explicit path)
+w64devkit package SHA-256: 54c2bb9962e8a30c8270e34c5efc3d5fee579f53087fa7d435b95fbba2af7b2b
+C11 accept / C89 reject recorded:
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec19-01_c_tools/std_check.c:1:1: error: C++ style comments are not allowed in ISO C90
+    1 | // 第19讲：同一份代码，语言标准选项不同结果不同——标准也是工具配置。
+      | ^
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec19-01_c_tools/std_check.c:1:1: note: (this will be reported only once per input file)
+
+dumpversion: 15.2.0

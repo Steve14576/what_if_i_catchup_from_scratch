@@ -1,0 +1,33 @@
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+COMPILE: 
+RUN:
+cfg72: r=0 sys=72000000 ahb=72000000 apb1=36000000 apb2=72000000 tim2=72000000 tim1=72000000
+cfg128: r=-1 (expect -1)
+cfg_apb1: r=-2 (expect -2)
+cfg48: r=0 sys=48000000 apb1=24000000 tim2=48000000
+
+REJECT 1: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec22-01_c_clock/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec22-01_c_clock/negative.c:9:32: error: left shift count >= width of type [-Werror=shift-count-overflow]
+    9 | uint32_t bad(void) { return 1u << 32; }
+      |                                ^~
+cc1: all warnings being treated as errors
+
+REJECT 2: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec22-01_c_clock/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec22-01_c_clock/negative.c:12:39: error: division by zero [-Werror=div-by-zero]
+   12 | uint32_t bad(void) { return 72000000u / 0u; }
+      |                                       ^
+cc1: all warnings being treated as errors
+
+REJECT 3: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec22-01_c_clock/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec22-01_c_clock/negative.c:16:55: error: unsigned conversion from 'int' to 'unsigned int' changes value from '-16' to '4294967280' [-Werror=sign-conversion]
+   16 | void bad(void) { volatile uint32_t r = 0; r |= (0x13u & ~PLLMUL_MASK); }
+      |                                                       ^
+cc1: all warnings being treated as errors

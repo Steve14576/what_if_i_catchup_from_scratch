@@ -1,0 +1,22 @@
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+COMPILE layers: 
+RUN layers:
+direct register              MODER=0x400 BSRR=0x20
+direct register              MODER=0x400 BSRR=0x200000
+LL thin wrapper              MODER=0x400 BSRR=0x20
+LL thin wrapper              MODER=0x400 BSRR=0x200000
+HAL abstraction              MODER=0x400 BSRR=0x20
+HAL abstraction              MODER=0x400 BSRR=0x200000
+
+RUN init_order:
+wrong order (configure before enable):
+  write config=0x1234 -> IGNORED (clock gated)
+  after enable, config=0x0 (lost)
+right order (enable first):
+  write config=0x1234 -> accepted
+  config=0x1234 (kept)

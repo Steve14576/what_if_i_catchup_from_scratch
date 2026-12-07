@@ -1,0 +1,51 @@
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+COMPILE reg_sim: 
+RUN reg_sim:
+status=0x0 (waiting)
+data=0xABC status=0x1
+
+RUN segv: exit=11
+about to read address 0x10
+
+/proc/self/maps head:
+5a9c02dd1000-5a9c02ec3000 r--p 00000000 08:30 40422                      /usr/lib/cargo/bin/coreutils/head
+5a9c02ec3000-5a9c0337b000 r-xp 000f2000 08:30 40422                      /usr/lib/cargo/bin/coreutils/head
+5a9c0337b000-5a9c0373a000 r--p 005aa000 08:30 40422                      /usr/lib/cargo/bin/coreutils/head
+5a9c0373a000-5a9c0389f000 r--p 00968000 08:30 40422                      /usr/lib/cargo/bin/coreutils/head
+5a9c0389f000-5a9c038a5000 rw-p 00acd000 08:30 40422                      /usr/lib/cargo/bin/coreutils/head
+5a9c038a5000-5a9c038a6000 rw-p 00000000 00:00 0 
+
+REJECT 1: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec20-01_c_mcu/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec20-01_c_mcu/negative.c:8:41: error: initialization of 'volatile uint32_t *' {aka 'volatile unsigned int *'} from 'unsigned int' makes pointer from integer without a cast [-Wint-conversion]
+    8 | void bad(void) { volatile uint32_t *p = 0x40000000u; (void)*p; }
+      |                                         ^~~~~~~~~~~
+
+REJECT 2: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec20-01_c_mcu/negative.c: In function 'get_reg':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec20-01_c_mcu/negative.c:10:63: error: function returns address of local variable [-Werror=return-local-addr]
+   10 | volatile uint32_t *get_reg(void) { uint32_t local = 5; return (volatile uint32_t *)&local; }
+      |                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+
+REJECT 3: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec20-01_c_mcu/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec20-01_c_mcu/negative.c:13:56: error: passing argument 1 of 'take_plain' discards 'volatile' qualifier from pointer target type [-Werror=discarded-qualifiers]
+   13 | void bad(void) { volatile uint32_t *rp = 0; take_plain(rp); }
+      |                                                        ^~
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec20-01_c_mcu/negative.c:12:27: note: expected 'uint32_t *' {aka 'unsigned int *'} but argument is of type 'volatile uint32_t *' {aka 'volatile unsigned int *'}
+   12 | void take_plain(uint32_t *p) { *p = 1; }
+      |                 ~~~~~~~~~~^
+cc1: all warnings being treated as errors
+
+REJECT 4: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec20-01_c_mcu/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec20-01_c_mcu/negative.c:16:30: error: variable 'r' set but not used [-Werror=unused-but-set-variable]
+   16 | void bad(void) { struct regs r; r.data = 1; }
+      |                              ^
+cc1: all warnings being treated as errors

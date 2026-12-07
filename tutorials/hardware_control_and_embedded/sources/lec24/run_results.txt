@@ -1,0 +1,17 @@
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+COMPILE crl_encode: 
+RUN crl_encode:
+PA5 out pushpull 2M : mode=2 cnf=0 nibble=0x2
+PA0 input pull      : mode=0 cnf=2 nibble=0x8
+PA5 after PA0 write : mode=2 cnf=0 (unchanged)
+
+COMPILE debounce: 
+RUN debounce:
+raw transitions   : 7 (bounces counted as events)
+delay-debounced   : 1 (one per press)
+fsm-debounced     : 1 (one per press)

@@ -1,0 +1,51 @@
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+COMPILE race: exit=0
+
+RUN race x10 lost: [10000, 10000, 10000, 10000, 6467, 9993, 10000, 9998, 9996, 10000]
+COMPILE safe: exit=0
+
+RUN safe: exit=0
+atomic_total=20000 expected=20000 match=1
+mutex a=20000 b=20000 consistent=1
+
+RUN heap: exit=0
+sum100=4950 sum0=0
+
+REJECT 1: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec17-01_c_conc/negative.c: In function 'dangling':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec17-01_c_conc/negative.c:8:45: error: function returns address of local variable [-Werror=return-local-addr]
+    8 | int *dangling(void) { int local = 3; return &local; }
+      |                                             ^~~~~~
+cc1: all warnings being treated as errors
+
+REJECT 2: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec17-01_c_conc/negative.c: In function 'missing_return':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec17-01_c_conc/negative.c:10:28: error: control reaches end of non-void function [-Werror=return-type]
+   10 | int missing_return(void) { }
+      |                            ^
+cc1: all warnings being treated as errors
+
+REJECT 3: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec17-01_c_conc/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec17-01_c_conc/negative.c:12:26: error: initialization of 'int' from 'void *' makes integer from pointer without a cast [-Wint-conversion]
+   12 | void bad(void) { int x = malloc(4); (void)x; }
+      |                          ^~~~~~
+
+REJECT 4: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec17-01_c_conc/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec17-01_c_conc/negative.c:14:23: error: unused variable 'p' [-Werror=unused-variable]
+   14 | void bad(void) { int *p = malloc(4); }
+      |                       ^
+cc1: all warnings being treated as errors
+
+REJECT 5: exit=1
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec17-01_c_conc/negative.c: In function 'bad':
+/mnt/e/E_Vault/CC_Formed_Projs2/WHATIFICATCHUPFROMSCRATCH/tutorials/hardware_control_and_embedded/scripts/lec17-01_c_conc/negative.c:16:48: error: initialization discards 'const' qualifier from pointer target type [-Werror=discarded-qualifiers]
+   16 | void bad(void) { const int limit = 5; int *p = &limit; (void)p; }
+      |                                                ^
+cc1: all warnings being treated as errors
