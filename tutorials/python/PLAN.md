@@ -103,13 +103,13 @@
 | 18 | 异常 | 给读文件的函数加完整错误处理；制造四种报错并逐个读懂 | traceback 读法、`try` 四段、异常传播、`raise`、裸 `except` 的危害 | ☑ |
 | 19 | 文件与路径 | 读 CSV、清洗后写 JSON；处理含中文的文件并说明编码选择 | `open` 参数、编码、`with`、文本与二进制、`pathlib`、大文件逐行 | ☑ |
 | 20 | 类与对象 | 写 `BankAccount`：开户、存、取、查流水；多实例验证互不干扰 | `class` 创建了什么、`self`、实例属性与类属性、方法调用、私有约定 | ☑ |
-| 21 | 继承与数据模型 | 派生带透支额度的子类；实现 `__repr__`/`__eq__`/`__len__`；用 `dataclass` 重写对比 | 继承解决什么、`super()` 与 MRO、多态、魔术方法何时被调用、何时用组合 | ☐ |
-| 22 | 常用标准库 | 可复现抽样、算日期差、`Counter` 重写词频、`re` 抓日志字段 | 标准库地图、`random` 种子、`datetime` 时区、正则最小子集 | ☐ |
-| 23 | 数据处理入门 | 读表格数据、类型清洗、分组统计、排序输出；numpy 与纯 Python 对比 | 防御性类型转换、`csv`/`json` 边界、数组化为什么快、pandas 解决什么 | ☐ |
-| 24 | 调试：从报错到根因 | 三个坏程序，分别用读栈、断言、断点、日志定位；写最小复现 | traceback 每层含义、断言与异常分工、`breakpoint()`、日志、二分定位 | ☐ |
-| 25 | 测试 | 给第 19 讲清洗函数写 `unittest`，覆盖正常/边界/异常；改坏实现看是否报警 | 测试在防什么、断言、边界值、异常路径、回归测试与 git | ☐ |
-| 26 | 工程结构与打包 | 把散落脚本整理成有目录、依赖声明、入口的小项目，按 README 在别处跑通 | 最小项目结构、`pyproject.toml`、`python -m`、wheel、README 与 `.gitignore` | ☐ |
-| 27 | 收束 | 完整小项目：读数据 → 清洗 → 统计 → 生成报告；列出考纲外方向与入口 | 课程地图、考试题型对照、本课没讲的方向、下一步入口 | ☐ |
+| 21 | 继承与数据模型 | 派生带透支额度的子类；实现 `__repr__`/`__eq__`/`__len__`；用 `dataclass` 重写对比 | 继承解决什么、`super()` 与 MRO、多态、魔术方法何时被调用、何时用组合 | ☑ |
+| 22 | 常用标准库 | 可复现抽样、算日期差、`Counter` 重写词频、`re` 抓日志字段 | 标准库地图、`random` 种子、`datetime` 时区、正则最小子集 | ☑ |
+| 23 | 数据处理入门 | 读表格数据、类型清洗、分组统计、排序输出；numpy 与纯 Python 对比 | 防御性类型转换、`csv`/`json` 边界、数组化为什么快、pandas 解决什么 | ☑ |
+| 24 | 调试：从报错到根因 | 三个坏程序，分别用读栈、断言、断点、日志定位；写最小复现 | traceback 每层含义、断言与异常分工、`breakpoint()`、日志、二分定位 | ☑ |
+| 25 | 测试 | 给第 19 讲清洗函数写 `unittest`，覆盖正常/边界/异常；改坏实现看是否报警 | 测试在防什么、断言、边界值、异常路径、回归测试与 git | ☑ |
+| 26 | 工程结构与打包 | 把散落脚本整理成有目录、依赖声明、入口的小项目，按 README 在别处跑通 | 最小项目结构、`pyproject.toml`、`python -m`、wheel、README 与 `.gitignore` | ☑ |
+| 27 | 收束 | 完整小项目：读数据 → 清洗 → 统计 → 生成报告；列出考纲外方向与入口 | 课程地图、考试题型对照、本课没讲的方向、下一步入口 | ☑ |
 
 > AA_一览.md 不占讲号（固定 `AA_`），是附录字典。
 
@@ -489,7 +489,13 @@
 | 18 | ☑ | ☑ | ☑ | ☑ | ☑ | `lec18-01_demo_exceptions.py` 实测：三层 traceback 原文；四段顺序 `['try','else','finally']` / `['try','except','finally']`；except 匹配（IndexError → LookupError 分支）；裸 except 抓 SystemExit 后退出码 3→0，`except Exception` 不抓；`finally` 里 return 覆盖返回值并吞掉异常；`__cause__` 非 None；自定义 MissingKey 精确捕获；七种内置异常逐个触发 |
 | 19 | ☑ | ☑ | ☑ | ☑ | ☑ | `lec19-01_demo_files.py` 实测：默认编码 cp936、不写 encoding 读写中文的两种结果（UnicodeDecodeError / 18 vs 14 字节）、`w` 100→0→5 字节、`\r\r\n` 37 vs 34 字节、13.73 MB 文件三种读法 54.94 MB / 28.27 MB / 49.6 KB、CSV/JSON 往返、`rb` 读 6 字节切断汉字、`newline=""` 看得到 `\r\n`。**自我修正**：首版 CSV 计数误用 `b'\\\\r\\\\n'`（数的是字面反斜杠），已改为模块级 `CRLF` 常量重测 |
 | 20 | ☑ | ☑ | ☑ | ☑ | ☑ | `lec20-01_demo_class.py` 实测：`type(Account)` 是 `type`、实例 `__dict__` 四项、`a.deposit.__self__ is a`、`Account.deposit(a, 50)` 生效（余额 150）、`rate` 三层演化与 `del` 恢复、`tags` 共享且 `is` 为真、实例遮蔽方法报 `'int' object is not callable`、`_Account__secret` 可读、超额取款后余额仍 120、`isinstance(True, int)` 为真 |
-| 21–27 | ☐ | ☐ | ☐ | ☐ | ☐ | 每讲至少一个 `scripts/lecNN-0X_*.py`，输出含"预期 vs 实测" |
+| 21 | ☑ | ☑ | ☑ | ☑ | ☑ | `lec21-01_demo_inherit.py` 实测：子类 `__dict__` 只列新增、漏 super 后 `AttributeError: 'NoSuperAccount' object has no attribute 'owner'`（构造成功、首次使用才炸）、菱形 MRO `['D','B','C','A','object']` 且 who 只存一份、FeeAccount 取 10 实扣 12、`Point(x=3, y=4)`、手写 `__eq__` 后 `unhashable type: 'HandEq'`、frozen 报 `FrozenInstanceError`、`default_factory` 不共享。**自我修正**：首版“忘调 super”例子里子类自己复制了赋值、恰好能跑，改为“只设自己的字段”才复现 |
+| 22 | ☑ | ☑ | ☑ | ☑ | ☑ | `lec22-01_demo_stdlib.py` 实测：`seed(42)` 两次 `[0.6394, 0.025, 0.275]` 相同、`seed(7)` 不同、`secrets.token_hex`、日期差 `323 days`、naive `tzinfo=None` vs aware `+00:00`（本机差 8h）、`Counter` 与手写一致 True、`groups()` 四元组、贪婪 `['a><b']` vs 非贪婪 `['a','b']`、三函数分工表、`floor/ceil/int(-2.5)` 分道。**自我修正**：Counter 一致性对比原本写在 `update` 之后（混入 banana 得 False），改为先比后更新 |
+| 23 | ☑ | ☑ | ☑ | ☑ | ☑ | `lec23-01_demo_data.py` 实测：8 行脏 CSV → 6 有效行、3 类脏值（N/A/空串/缺列 None）零异常、缺列行 `{'周七','物理',None}`、数学 n=2 平均 87.5、多级排序前两名、1e6 浮点 `list` 8.45 MB vs `array('d')` 8.00 MB、`sum` 5.5 vs 3.4 ms。**环境受限修正**：numpy 未装且网络不可达，numpy 分支改为可跳过并打"量级估计、未实测"标注；讲义里 pandas 只谈问题域 |
+| 24 | ☑ | ☑ | ☑ | ☑ | ☑ | `lec24-01_demo_debug.py` 实测：坏 A traceback 指第 4 行 `scores[i+1]`、修后 86.5；assert 原文与 `-O` 剥离后退成 `ZeroDivisionError`；logging 三级与 DEBUG 开关；pdb 会话 `p scores`/`p cleaned` 得 `[90, 85, 88]`；6 行故障缩 2 行且两次同为 `IndexError`。**自我修正**：首版子进程未传 `cwd` 致临时目录脚本读不到 CSV（退出 1 无输出）、pdb 过滤条件写错行首，均已修 |
+| 25 | ☑ | ☑ | ☑ | ☑ | ☑ | `lec25-01_demo_tests.py` 实测：正确实现 `Ran 11 tests / OK` 退出码 0；删 int 分支后 `FAILED (failures=1)` 报 `90.0 is not an instance of <class 'int'>`（test_int 数值断言通过，证明类型需类型断言）；修回再 OK；用例名清单。**自我修正**：预期文本误写 10 个用例实为 11 个；PowerShell 批量替换引入 BOM 已确认可运行 |
+| 26 | ☑ | ☑ | ☑ | ☑ | ☑ | `lec26-01_demo_project.py` 实测：src 布局目录树、`tomllib` 解析 name/version/requires-python、项目根与上级目录两次 `python -m gradetools` 均退出码 0（数学 n=2 平均 87.50）、文件不存在退出码 1 一句话提示、缺参数退出码 2。**自我修正**：首版 stats 未捕获 FileNotFoundError 甩 traceback，改回第 23 讲 Q6 的最小捕获后 CLI 才干净；`pip install -e .` 未实测（网络不可达）已标注 |
+| 27 | ☑ | ☑ | ☑ | ☑ | ☑ | `lec27-01_demo_capstone.py` 实测：6 数据行洗成 3 有效行、两行报告表（数学 n=2 87.50 / 英语 n=1 88.00）、`--out` 落盘 112 字节、`unittest discover` 4 用例 OK 退出码 0、全缺失与无文件均退出码 1、交付物清单含 `__pycache__` 说明 |
 
 ---
 

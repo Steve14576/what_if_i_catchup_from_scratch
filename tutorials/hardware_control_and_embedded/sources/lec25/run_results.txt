@@ -1,0 +1,13 @@
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+COMPILE isr_latency: 
+RUN isr_latency:
+latency=1002 us (alarm to handler), main loop iterations=4522871
+
+COMPILE event_merge: 
+RUN event_merge:
+arrived=5 isr_entries=3 processed=3 lost_or_merged=2

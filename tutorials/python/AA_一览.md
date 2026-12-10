@@ -166,6 +166,43 @@
 | 绑定方法 | bound method | 通过实例访问方法时生成，已记住该实例（`__self__`） | 第 20 讲 | 要能解释 |
 | 名字改写 | name mangling | 类里 `__x` 存成 `_类名__x`，避免子类重名 | 第 20 讲 | 要能解释 |
 | 不变量 | invariant | 一个对象应当始终满足的条件，由方法维护 | 第 20 讲 | 要能解释 |
+| 继承 | inheritance | 子类把父类加进属性查找路径，不复制代码 | 第 21 讲 | 要会用 |
+| 方法解析顺序 | MRO | 多继承时属性查找的线性化顺序，`__mro__` 可查 | 第 21 讲 | 要能解释 |
+| super | super() | "在 MRO 上从当前类往后走一步"，不只是"父类" | 第 21 讲 | 要会用 |
+| 多态 / 鸭子类型 | duck typing | 不检查类型，只要求有同名方法；覆盖即可换行为 | 第 21 讲 | 要能用 |
+| 魔术方法 | dunder methods | `__repr__` / `__eq__` / `__len__` 等，是语法糖的入口 | 第 21 讲 | 要会用 |
+| property | @property | 读像属性、写走检查，非法赋值可拒绝 | 第 21 讲 | 要会用 |
+| dataclass | @dataclass | 自动生成 `__init__`/`__repr__`/`__eq__` 的数据类写法 | 第 21 讲 | 要会用 |
+| 组合 | composition | "有一个"用成员对象，优先于继承 | 第 21 讲 | 要能用 |
+| 种子 | seed | 固定伪随机序列的起点，使抽样可复现 | 第 22 讲 | 要会用 |
+| secrets | — | 加密安全的随机模块；凭据/令牌用它，不用 random | 第 22 讲 | 要能解释 |
+| timedelta | — | 两个日期/时间相减得到的时间差对象 | 第 22 讲 | 要会用 |
+| naive / aware | — | 不带时区 / 带时区的时间对象；存库用 aware 的 UTC | 第 22 讲 | 要能解释 |
+| Counter | Counter | collections 的计数字典，自带 most_common 排行 | 第 22 讲 | 要会用 |
+| 正则分组 | capture group | 模式里的括号，`groups()` 按序返回捕获 | 第 22 讲 | 要会用 |
+| 贪婪匹配 | greedy match | `.*` 吃到最靠后的结束符，加 `?` 变非贪婪 | 第 22 讲 | 要能解释 |
+| 防御性转换 | defensive parsing | 转换函数对任何输入不抛异常，非法值返回 `None` 并留清单 | 第 23 讲 | 要会用 |
+| 缺失值 | missing value | `N/A` / 空串 / 缺列三种来源；不进统计、分开记录 | 第 23 讲 | 要会用 |
+| DictReader 缺列行为 | — | 缺失字段填 `None`，空行给全 `None` 字典，都不报错 | 第 23 讲 | 要能解释 |
+| array 模块 | array | 标准库的连续机器数容器，无对象头但仍走 Python 循环 | 第 23 讲 | 要能解释 |
+| 向量化 | vectorization | 把逐元素运算压成一次库调用（numpy/pandas），量级加速 | 第 23 讲 | 要能解释 |
+| 断言 | assert | 开发期不变量检查；`python -O` 下被剥离，不可当正式校验 | 第 24 讲 | 要会用 |
+| logging | logging | 分级日志：debug/info/warning/error，默认 WARNING 以上可见 | 第 24 讲 | 要会用 |
+| pdb | pdb | 命令行调试器：p 打印 / n 单步 / c 继续 / q 退出 | 第 24 讲 | 要会用 |
+| 最小复现 | minimal reproduction | 把故障缩到最小且报错类型不变；求助帖该贴的东西 | 第 24 讲 | 要会用 |
+| 二分定位 | bisection | 每次在流程中间断言一次，排除一半，log₂(n) 次收敛 | 第 24 讲 | 要能解释 |
+| 回归 | regression | 昨天对的行为今天错了；测试主要防的就是它 | 第 25 讲 | 要能解释 |
+| unittest | unittest | 标准库测试框架：TestCase 子类 + test_ 方法，退出码给自动化 | 第 25 讲 | 要会用 |
+| 断言方法 | assert methods | assertEqual 测值 / assertIsInstance 测类型 / assertRaises 测异常 | 第 25 讲 | 要会用 |
+| 边界值 | boundary value | 临界输入（空串、None、单元素），测试三分类之一 | 第 25 讲 | 要会用 |
+| src 布局 | src layout | 代码放 src/ 下，必须安装或指路径才能 import，杜绝碰巧能跑 | 第 26 讲 | 要会用 |
+| pyproject.toml | — | 项目元数据与依赖的机器可读声明；标准库不进 dependencies | 第 26 讲 | 要会用 |
+| PYTHONPATH | — | 运行时给 import 额外搜索路径的环境变量；开发期零安装方案 | 第 26 讲 | 要会用 |
+| 可编辑安装 | editable install | `pip install -e .`，装链接不拷贝；需构建后端（本讲未实测） | 第 26 讲 | 要能解释 |
+| CLI 约定 | — | 退出码分语义、提示走 stderr、traceback 只留给意外 | 第 26 讲 | 要能用 |
+| 流水线 | pipeline | 读 → 洗 → 统计 → 报告 → 测试；每段只依赖上一段输出 | 第 27 讲 | 要会用 |
+| 交付验收四条 | — | 结果对、测试全绿、坏数据退出码非 0、换目录跑通 | 第 27 讲 | 要会用 |
+| 交接说明 | handover note | 一页交代跑法/验收/排查路径；质量等于课程是否真到手 | 第 27 讲 | 要能写 |
 
 ## 二、命令
 
