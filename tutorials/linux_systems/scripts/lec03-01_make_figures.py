@@ -1,4 +1,4 @@
-"""01 讲图 1：六类 x 四层交叉图。输出 SVG + PNG 到 figures/。"""
+"""03 讲图 1：六类 x 四层交叉图。输出 SVG + PNG 到 figures/。"""
 import os
 
 import matplotlib
@@ -65,7 +65,7 @@ for j, row in enumerate(CELLS):
                     fontsize=9.5, color="#1a1a1a", linespacing=1.5, zorder=2)
 
 os.makedirs("tutorials/linux_systems/figures", exist_ok=True)
-BASE = "tutorials/linux_systems/figures/lec01_fig1_class_layer_map"
+BASE = "tutorials/linux_systems/figures/lec03_fig1_class_layer_map"
 fig.savefig(BASE + ".svg", bbox_inches="tight")
 fig.savefig(BASE + ".png", dpi=200, bbox_inches="tight")
 
