@@ -1,5 +1,5 @@
-# 规模纪律：七组小实验，目标 < 2 秒。
-# 第 05 讲（主存储器与海量存储器）正文引用的全部数值。实验编号与讲义正文一一对应：
+# 规模纪律：八组小实验，目标 < 2 秒。
+# 第 07 讲（主存储器与海量存储器）正文引用的全部数值。实验编号与讲义正文一一对应：
 #   EXP-A 内存模型：单元数、每单元位数 -> 地址位数与总容量
 #   EXP-B 容量单位换算（二进制前缀与十进制前缀）
 #   EXP-C 由容量求地址位数
@@ -7,6 +7,7 @@
 #   EXP-E 磁盘容量计算
 #   EXP-F CD 音频数据量与标称容量对比
 #   EXP-G 闪存磨损均衡的简化演示
+#   EXP-H DRAM 刷新间隔与占用比例
 import random
 import time
 
@@ -93,6 +94,15 @@ print(f"块数={blocks}，写入次数={writes}，平均每块 {writes / blocks:
 print(f"随机写入：最多 {max(naive)} 次、最少 {min(naive)} 次、极差 {max(naive) - min(naive)}")
 print(f"轮转写入：最多 {max(balanced)} 次、最少 {min(balanced)} 次、极差 {max(balanced) - min(balanced)}")
 print("结论：不做均衡时个别块会被反复擦写而提前损坏；轮转分配把次数摊平")
+
+print()
+print("=== EXP-H: DRAM 刷新间隔与占用比例 ===")
+rows, period_ms, row_cost_ns = 8192, 64.0, 50.0
+interval_us = period_ms * 1000 / rows
+ratio = (row_cost_ns / 1000) / interval_us
+print(f"{rows} 行、刷新周期 {period_ms} ms -> 平均每 {interval_us:.2f} 微秒刷新一行")
+print(f"按每行耗时 {row_cost_ns} ns 计，刷新占用约 {ratio * 100:.2f}% 的时间")
+print("check -> " + str(abs(interval_us - 7.81) < 0.01 and abs(ratio * 100 - 0.64) < 0.01))
 
 print()
 print(f"runtime={time.perf_counter() - T0:.3f}s")

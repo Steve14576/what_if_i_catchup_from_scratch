@@ -1,5 +1,5 @@
-# 规模纪律：十四组小实验，目标 < 2 秒。
-# 第 02 讲（位、二进制记数与十六进制）的全部数值断言。实验编号与讲义正文一一对应：
+# 规模纪律：十五组小实验，目标 < 2 秒。
+# 第 04 讲（位、二进制记数与十六进制）的全部数值断言。实验编号与讲义正文一一对应：
 #   EXP1 n 位状态数与无符号范围
 #   EXP2 二进制 -> 十进制（位权展开）
 #   EXP3 十进制 -> 二进制（除 2 取余，最短写法）
@@ -14,6 +14,7 @@
 #   EXP-F 十进制 -> 十六进制（含 255）
 #   EXP-G 2 的幂表 2^0..2^16
 #   EXP-H 网页颜色 #FF8800 的三个通道值
+#   EXP-I 字长、字节序、溢出与截断
 import time
 
 T0 = time.perf_counter()
@@ -135,6 +136,25 @@ for name, hexs in [("红", "FF"), ("绿", "88"), ("蓝", "00")]:
     v = int(hexs, 16)
     print(f"{name}通道 0x{hexs} = {v}；8 位二进制 {format(v, '08b')}")
 print(f"check -> {int('FF', 16) == 255 and int('88', 16) == 136 and int('00', 16) == 0}")
+
+print()
+print("=== EXP-I: 字长、字节序、溢出与截断 ===")
+for bits in (16, 32, 64):
+    print(f"字长 {bits} 位 -> {bits // 8} 字节；全 1 写作 0x{format((1 << bits) - 1, 'X')}")
+value = 0x12345678
+big = value.to_bytes(4, "big")
+little = value.to_bytes(4, "little")
+print(f"0x12345678 大端字节序: {' '.join(format(b, '02X') for b in big)}")
+print(f"0x12345678 小端字节序: {' '.join(format(b, '02X') for b in little)}")
+print(f"小端回读: 0x{int.from_bytes(little, 'little'):08X}; match -> {int.from_bytes(little, 'little') == value}")
+for a, b in [(200, 100), (255, 1), (128, 128)]:
+    total = a + b
+    got = total % 256
+    print(f"8 位无符号 {a}+{b}={total}，超出 255，溢出后得 {got}；check -> {got == total - 256}")
+for wide in (0x1234, 0xABCD, 0x00FF):
+    low8 = wide & 0xFF
+    print(f"16 位 0x{wide:04X} 截断到 8 位 -> 0x{low8:02X}；check -> {low8 == wide % 256}")
+print("check -> " + str((200 + 100) % 256 == 44 and (0x1234 & 0xFF) == 0x34))
 
 print()
 print(f"runtime={time.perf_counter() - T0:.3f}s")
