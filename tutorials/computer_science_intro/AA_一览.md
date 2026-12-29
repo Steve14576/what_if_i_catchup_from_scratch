@@ -621,6 +621,111 @@
 | 伴随式 | syndrome | 重算校验组得到的不满足位编号之和；直接指出错位 | 15 | 认识层 |
 | 前向纠错 | forward error correction | 不靠重传、接收方自己纠错；深空、卫星、光盘用 | 15 | 认识层 |
 | 重传 | retransmission | 发现错了要求对方再发；可靠但慢 | 15 | 必懂 |
+| 寄存器 | register | CPU 内部、指令能直接点名的极快存储；不是“小内存” | 16 | 必懂 |
+| ALU | arithmetic logic unit | 做加、减、与、或、异或、移位的部件；不存东西 | 16 | 必懂 |
+| 控制单元 | control unit | 取指、译码、指挥其他部件 | 16 | 必懂 |
+| 程序计数器 | program counter (PC) | 存下一条要执行的指令地址；决定哪个单元当指令 | 16 | 必懂 |
+| 指令寄存器 | instruction register (IR) | 存当前正在执行的那条指令 | 16 | 认识层 |
+| 时钟 / 时钟周期 | clock / clock cycle | CPU 的节拍器 / 它的一拍；驱动取指–译码–执行 | 16 | 必懂 |
+| 高速缓存 | cache | CPU 旁几级小而快的存储；L1/L2/L3 越往下越大越慢 | 16 | 认识层 |
+| 命中 / 未命中 / 命中率 | hit / miss / hit rate | 要的数据在缓存里 / 不在 / 命中的比例；决定整体快慢 | 16 | 认识层 |
+| 局部性 | locality | 刚访问过的数据很可能马上再访问；缓存能工作的前提 | 16 | 认识层 |
+| 存储程序 | stored program | 程序和数据放在同一块内存里；现代计算机的基石 | 16 | 必懂 |
+| 取指 / 译码 / 执行 | fetch / decode / execute | CPU 干活的三个步骤；PC 在取指后加 1 | 16 | 必懂 |
+| 机器指令 | machine instruction | CPU 能直接执行的位串 = 操作码 + 操作数 | 16 | 必背 |
+| 操作码 | opcode | 告诉 CPU 干什么的那几位；决定操作数字段怎么解释 | 16 | 必背 |
+| 操作数 | operand | 告诉 CPU 对谁干的那几位；可能是数、地址或寄存器号 | 16 | 必背 |
+| 位字段 | bit field | 指令字里按位置划出的字段；不同操作码含义不同 | 16 | 必懂 |
+| 指令集 | instruction set | 一台 CPU 能执行的全部指令；各家编号不同导致不可移植 | 16 | 必懂 |
+| 寻址方式 | addressing mode | 规定操作数字段怎么解释的规则 | 16 | 必懂 |
+| 立即寻址 | immediate addressing | 操作数字段就是数本身；`2RXY` 用它 | 16 | 必会 |
+| 直接寻址 | direct addressing | 操作数字段是内存地址；`1RXY` 用它 | 16 | 必会 |
+| 寄存器寻址 | register addressing | 操作数字段指向另一个寄存器 | 16 | 认识层 |
+| 定长 / 变长指令 | fixed / variable length | 所有指令等长 / 不等长；Vole 定长 16 位，x86 变长 | 16 | 认识层 |
+| 数据传输类指令 | data transfer instruction | 只搬运数据不做计算；LOAD / STORE | 16 | 必懂 |
+| LOAD / STORE | LOAD / STORE | 载入到寄存器 / 从寄存器写回内存 | 16 | 必懂 |
+| 算术逻辑类指令 | arithmetic-logic instruction | 让 ALU 运算；ADD / OR / AND / XOR | 16 | 必懂 |
+| 控制类指令 | control instruction | 唯一能改 PC 的指令；JUMP / HALT | 16 | 必懂 |
+| 条件跳转 | conditional jump | 满足条件才把 PC 改成目标地址；if / while 的机器形态 | 16 | 必懂 |
+| 停机 | HALT | 停止执行，PC 不再前进；`C000` | 16 | 必懂 |
+| Vole | Vole | 教材设计的教学机器（16 寄存器、256 单元、16 位定长指令） | 16 | 会查 |
+| 机器语言 | machine language | CPU 直接执行的位串；绑定 CPU、不可移植 | 16 | 必懂 |
+| 汇编语言 | assembly language | 机器语言的助记符写法；一一对应、同样绑定 CPU | 16 | 必懂 |
+| 模拟器 | simulator | 按某台机器规则解释并执行指令的程序 | 16 | 认识层 |
+| 写回 | write-back | 把执行结果写回寄存器或内存那一下 | 17 | 认识层 |
+| 地址递增 | address increment | PC 每次加 1；解释了“为什么顺序执行” | 17 | 必懂 |
+| 位宽 | word length | CPU 一次能处理的位数；决定无符号整数范围 | 17 | 认识层 |
+| 程序区 / 数据区 | code / data region | 习惯上的划分，不是物理标签；由 PC 决定身份 | 17 | 必懂 |
+| 自修改代码 | self-modifying code | 程序在运行时改掉自己的指令 | 17 | 认识层 |
+| 无条件跳转 | unconditional jump | 不判断条件直接改 PC | 17 | 必懂 |
+| 零标志 | zero flag | 运算结果为 0 时置 1；条件跳转的判断依据 | 17 | 必懂 |
+| 状态标志 | status flags | 记录运算结果状态的一组标志位（零、进位、符号等） | 17 | 认识层 |
+| 函数调用 | function call | 把返回地址压栈再跳过去执行 | 17 | 必懂 |
+| 调用与返回 | call and return | 调用点 → 子程序 → `RET` 回调用点 | 17 | 必懂 |
+| 栈 | stack | 后进先出的存储结构，专门记“先回哪一层” | 17 | 必懂 |
+| 栈帧 | stack frame | 每次调用在栈上占的一块（返回地址、参数、局部变量） | 17 | 认识层 |
+| 掩码 | mask | 用来筛选、修改特定位的模板位串 | 17 | 必会 |
+| 按位与 / 或 / 异或 | bitwise AND / OR / XOR | 两位为真才真 / 有真即真 / 不同为真；位串逐位运算 | 17 | 必会 |
+| 按位取反 | bitwise NOT | 0 变 1、1 变 0；补码转换的第一步 | 17 | 必会 |
+| 清零 / 置位 / 翻转 | clear / set / toggle | 把某位置 0 / 置 1 / 取反；分别用 AND / OR / XOR | 17 | 必会 |
+| 测试位 | bit testing | 用掩码把某一位单独拎出来看是否为 1 | 17 | 必会 |
+| 逻辑左移 / 右移 | logical shift left / right | 补 0、移出位丢掉；左移乘 2（不溢出时）、右移除 2 | 17 | 必会 |
+| 算术右移 | arithmetic shift right | 右移时高位补原符号位；用于负数除 2 | 17 | 认识层 |
+| 循环移位 | rotate | 把挤出的位绕到另一端；不丢信息、可逆 | 17 | 必会 |
+| 移出位 | shifted-out bit | 移位时被挤出去的那一位；逻辑与循环的差别在它在哪 | 17 | 必懂 |
+| 符号扩展 | sign extension | 补码变宽时高位补符号位（负 1 正 0） | 17 | 认识层 |
+| 用加法做减法 | subtraction via addition | `a - b` 改为 `a + (-b 的补码)`，结果按位宽截断 | 17 | 必会 |
+| I/O 设备 | I/O device | 键盘、显示器、硬盘、网卡等外设；经控制器与 CPU 打交道 | 18 | 必懂 |
+| 设备控制器 | device controller | 外设自带电路：协议翻译、速度缓冲、状态汇报 | 18 | 必懂 |
+| 数据 / 控制 / 状态寄存器 | data / control / status registers | 控制器里交接数据 / 写命令 / 汇报状态的三组寄存器 | 18 | 必懂 |
+| 内存映射 I/O / 端口 I/O | memory-mapped / port I/O | 控制器寄存器映射到内存地址 / 单独划 I/O 地址 | 18 | 认识层 |
+| 驱动程序 | driver | 把操作系统请求翻译成这台设备寄存器命令的**软件** | 18 | 必懂 |
+| 中断 / 中断请求 | interrupt / IRQ | 设备主动发给 CPU 的“该处理我了”信号 | 18 | 必懂 |
+| 中断处理程序 | interrupt handler | 处理某类中断的一小段代码 | 18 | 必懂 |
+| 中断向量 / 优先级 | interrupt vector / priority | 决定“哪类中断跳哪段程序”/ 谁先处理 | 18 | 认识层 |
+| 上下文保存 / 现场恢复 | context save / restore | 中断时保存与还原当前程序状态（PC、寄存器） | 18 | 必懂 |
+| DMA | direct memory access | 让控制器直接读写内存而不占 CPU；CPU 只下命令 | 18 | 必懂 |
+| DMA 控制器 | DMA controller | 专门执行 DMA 搬运的控制器 | 18 | 必懂 |
+| 总线仲裁 | bus arbitration | 协调 DMA 与 CPU 同时争总线 | 18 | 认识层 |
+| 内存保护 | memory protection | 限制只能写被允许的内存区；保护 DMA 不写坏内存 | 18 | 必懂 |
+| 缓冲区 | buffer | 临时存数据的地方；缓冲 CPU 与设备速度差 | 18 | 必懂 |
+| 握手 | handshaking | 交换状态信号确认对方准备好的约定 | 18 | 必懂 |
+| 就绪信号 | ready signal | 状态寄存器里表示“好了、可以取了”的那一位 | 18 | 必懂 |
+| 轮询 / 忙等 | polling / busy waiting | 反复读状态寄存器直到就绪；让 CPU 空转 | 18 | 必懂 |
+| 阻塞 | blocking | 程序等待某条件时不往下走 | 18 | 认识层 |
+| 并行传输 | parallel transmission | 多根线同时传多位；线越多越难对齐 | 18 | 必懂 |
+| 串行传输 / 串行总线 | serial transmission / serial bus | 一根线一位一位传；USB、SATA、PCIe 都是 | 18 | 必懂 |
+| 时钟偏移 | clock skew | 多根线上的信号到达时间不一致；并行慢下来的根源 | 18 | 必懂 |
+| USB | USB | 通用串行总线，即插即用、供电与数据共用一线 | 18 | 必懂 |
+| 针脚 / 数据通道 | pins / data lanes | USB 里供电针脚与数据针脚分工不同 | 18 | 必懂 |
+| 以太网 / 无线 / 蓝牙 / 光纤 | Ethernet / Wi-Fi / Bluetooth / fiber | 各有特点的媒介：稳定高速 / 方便 / 低功耗 / 高带宽 | 18 | 必懂 |
+| 带宽 | bandwidth | 通道每秒最多能传多少数据；大文件看它 | 18 | 必懂 |
+| 比特率 | bit rate | 每秒传多少个位（bps） | 18 | 必懂 |
+| 波特率 | baud rate | 每秒传多少个符号；**比特率 ≥ 波特率** | 18 | 必懂 |
+| 符号 | symbol | 信号的一次基本状态；可携带多位信息 | 18 | 必懂 |
+| 调制 | modulation | 用多种电平或相位把多位编码进一个符号 | 18 | 认识层 |
+| 延迟 | latency | 一点数据从出发到到达要多久；小请求看它 | 18 | 必懂 |
+| 吞吐量 | throughput | 实际每秒传了多少数据 | 18 | 必懂 |
+| Python 位运算符 | `&` `\|` `^` `~` `<<` `>>` | Python 里的位运算符号；对应机器的 AND/OR/XOR/NOT/移位 | 19 | 必会 |
+| `~` 的负数规则 | invert rule | Python 里 `~x = -x - 1`；要固定位串用 `(~x) & 0xFF` | 19 | 必懂 |
+| 参数传递 | parameter passing | 形参绑到与实参同一对象；改绑不影响原值，改对象内容影响 | 19 | 必懂 |
+| 标准输入 / 标准输出 | stdin / stdout | 程序默认的键盘与屏幕通道；可用 `>` 重定向 | 19 | 必会 |
+| 问题分解 | problem decomposition | 把任务拆成可独立处理的小块；最常用是输入–处理–输出 | 19 | 必会 |
+| 异常输入与边界 | bad input / edge cases | 非数字、空列表等；用 try 与 if 保护 | 19 | 必会 |
+| 流水线 | pipeline | 分阶段同时推进多条指令的结构；提高吞吐率 | 19 | 必懂 |
+| 级 / 级数 | stages | 流水线的阶段；级数不是越大越好 | 19 | 必懂 |
+| 吞吐率 | throughput | 单位时间完成的任务数；流水线提高的是它 | 19 | 必懂 |
+| 灌入与排空 | fill and drain | 流水线开头填满与结尾清空的过程 | 19 | 必懂 |
+| 冒险 | hazard | 数据冒险 / 控制冒险 / 结构冒险，导致停顿 | 19 | 必懂 |
+| 停顿 / 气泡 | stall / bubble | 流水线被迫空转的时间 / 注入的空位 | 19 | 必懂 |
+| 分支预测 | branch prediction | CPU 猜分支方向；猜错要付出流水线冲刷代价 | 19 | 必懂 |
+| 多核 | multi-core | 一个芯片里集成多个核心 | 19 | 必懂 |
+| 多处理器 | multiprocessor | 主板上多个物理 CPU，也叫对称多处理 | 19 | 必懂 |
+| 超线程 | hyper-threading | 一个物理核伪装成两个逻辑核 | 19 | 认识层 |
+| 并发 / 并行 | concurrency / parallelism | 交替推进 / 真正同时执行 | 19 | 必懂 |
+| 加速比 | speedup | 串行时间 ÷ 并行时间 | 19 | 必懂 |
+| 并行开销 | parallel overhead | 拆分、数据交换、同步花的时间 | 19 | 必懂 |
+| GIL | global interpreter lock | CPython 的全局解释器锁；使 Python 线程对纯计算无效 | 19 | 必懂 |
 
 ## 公式区
 
